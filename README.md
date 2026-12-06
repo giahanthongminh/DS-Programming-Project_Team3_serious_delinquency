@@ -1,0 +1,40 @@
+# Credit Risk Assessment: Predicting Serious Delinquency
+
+DATA2010 Data Science Programming project, Team 3.
+
+We use the Kaggle "Give Me Some Credit" data (150,000 borrowers) to study which borrowers become
+90+ days past due within two years, and to build a model that estimates this probability.
+
+## Research questions
+1. How does a borrower's past payment history relate to their risk of serious delinquency?
+2. Which financial and demographic characteristics are associated with serious delinquency?
+3. How accurately can machine learning models predict serious delinquency, and which model performs best?
+
+## Team
+| Member | Main role |
+|---|---|
+| Hoàng Thanh An | Report and presentation |
+| Đặng Gia Hân | Report and presentation |
+| Nguyễn Thị Diệp Chi | Report and presentation |
+| Nguyễn Duy Hiếu | Data cleaning, analysis, modelling, prediction pilot, Streamlit app |
+
+## Folders
+```
+data/      raw data (zip) and data/README.md describing the dataset
+scripts/   Python scripts for cleaning, analysis, modelling and the prediction pilot
+models/    saved trained model (created by the scripts)
+app/       Streamlit app (bonus)
+report/    report files and figures
+```
+
+## Setup
+Python 3.12 or newer is needed.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows  (on Mac/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+## How to reproduce
+To be added as the scripts are written.
