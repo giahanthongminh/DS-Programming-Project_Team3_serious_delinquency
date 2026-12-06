@@ -14,6 +14,7 @@ What this script does:
   5. Tests all three models once on the test set: ROC-AUC, PR-AUC,
      Brier score, precision and recall, calibration
   6. Saves the final model to models/credit_model.joblib for the pilot and app
+  7. Explains the final model with SHAP values (which features matter most)
 
 Missing values are filled in INSIDE each model pipeline (median of the training
 fold), so no information from the validation or test data leaks into training.
@@ -28,6 +29,7 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import shap
 from sklearn.calibration import calibration_curve
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
@@ -256,6 +258,62 @@ def plot_calibration(y_test, test_predictions):
     plt.close(fig)
 
 
+def shap_values_for(final_model, X):
+    """SHAP values of a tree model: how much each feature pushes each borrower's
+    prediction up or down (in log-odds), compared with an average borrower."""
+    # The model step needs the data AFTER the imputer, so we run that step first
+    X_filled = pd.DataFrame(final_model.named_steps["impute"].transform(X),
+                            columns=FEATURES, index=X.index)
+    explainer = shap.TreeExplainer(final_model.named_steps["model"])
+    values = explainer.shap_values(X_filled)
+    # Some models give one set of values per class; we want the "delinquent" class
+    if np.ndim(values) == 3:
+        values = values[:, :, 1]
+    return values, X_filled
+
+
+def shap_importance_table(values):
+    """Average size of the SHAP values = how important each feature is overall."""
+    table = pd.DataFrame({
+        "feature": FEATURES,
+        "mean_abs_shap": np.abs(values).mean(axis=0),
+    })
+    return table.sort_values("mean_abs_shap", ascending=False)
+
+
+def plot_shap_importance(importance, model_name):
+    """Horizontal bar chart of the mean absolute SHAP value of each feature."""
+    importance = importance.sort_values("mean_abs_shap")
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    bars = ax.barh(importance["feature"], importance["mean_abs_shap"],
+                   color=MODEL_COLOURS[model_name], height=0.6)
+    for bar, value in zip(bars, importance["mean_abs_shap"]):
+        ax.text(bar.get_width() + 0.01, bar.get_y() + bar.get_height() / 2,
+                f"{value:.2f}", va="center", fontsize=9, color=TEXT_COLOUR)
+    ax.set_xlabel("Mean |SHAP value| (effect on log-odds of delinquency)", color=GREY_TEXT)
+    ax.set_title(f"RQ3: Which features drive the {model_name.lower()} model?",
+                 loc="left", fontsize=11, color=TEXT_COLOUR)
+    style_axes(ax)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", color=GRID_COLOUR)
+    ax.set_xlim(0, importance["mean_abs_shap"].max() * 1.15)
+    fig.tight_layout()
+    fig.savefig(FIGURE_DIR / "rq3_shap_importance.png", dpi=200)
+    plt.close(fig)
+
+
+def plot_shap_beeswarm(values, X_filled):
+    """SHAP summary plot: one dot per borrower, coloured by the feature value.
+    Shows both how important a feature is and in which direction it pushes."""
+    plt.figure()
+    shap.summary_plot(values, X_filled, show=False, plot_size=(8, 5))
+    plt.title("RQ3: SHAP values for 2,000 test borrowers (right = higher risk)",
+              loc="left", fontsize=11, color=TEXT_COLOUR)
+    plt.tight_layout()
+    plt.savefig(FIGURE_DIR / "rq3_shap_beeswarm.png", dpi=200)
+    plt.close("all")
+
+
 def style_axes(ax):
     """Simple, clean look for all our charts."""
     ax.set_axisbelow(True)
@@ -317,6 +375,17 @@ def main():
     confusion.to_csv(TABLE_DIR / "rq3_confusion_matrix.csv")
     plot_curves(y_test, test_predictions)
     plot_calibration(y_test, test_predictions)
+
+    # SHAP on a random sample of 2,000 test borrowers (all 30,000 would be slow)
+    print("\nCalculating SHAP values ...")
+    sample = X_test.sample(2000, random_state=RANDOM_STATE)
+    values, sample_filled = shap_values_for(final_model, sample)
+    importance = shap_importance_table(values)
+    print("Feature importance (mean |SHAP value|):")
+    print(importance.round(3).to_string(index=False))
+    importance.to_csv(TABLE_DIR / "rq3_shap_importance.csv", index=False)
+    plot_shap_importance(importance, best_name)
+    plot_shap_beeswarm(values, sample_filled)
     print("Saved figures and tables to report/")
 
 
