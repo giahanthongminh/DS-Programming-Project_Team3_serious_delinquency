@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data files made by the scripts (the original zip is kept in git)
+data/raw/*.csv
+data/raw/*.xls
+data/processed/
+
+# Trained models are rebuilt by the scripts
+models/*.joblib
+
+# Editor and Claude Code settings
+.vscode/
+.claude/
