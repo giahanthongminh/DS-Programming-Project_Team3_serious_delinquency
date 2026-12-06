@@ -43,6 +43,7 @@ Run the scripts from the project folder, in this order:
 python scripts/preprocess.py     # Step 1: unzip, check and clean the data
 python scripts/rq1_analysis.py   # RQ1: payment history and delinquency
 python scripts/rq2_analysis.py   # RQ2: financial and demographic factors
+python scripts/rq3_models.py     # RQ3: train, compare and explain the models (about 1 minute)
 ```
 
 | Script | Output |
@@ -50,5 +51,8 @@ python scripts/rq2_analysis.py   # RQ2: financial and demographic factors
 | `scripts/preprocess.py` | `data/processed/cs_training_clean.csv`, `report/figures/data_quality_problems.png`, `report/figures/class_balance.png` |
 | `scripts/rq1_analysis.py` | `report/figures/rq1_rate_by_late_payments.png`, `report/tables/rq1_*.csv` |
 | `scripts/rq2_analysis.py` | `report/figures/rq2_rate_by_group.png`, `report/figures/rq2_odds_ratios.png`, `report/tables/rq2_*.csv` |
+| `scripts/rq3_models.py` | `models/credit_model.joblib`, `report/figures/rq3_roc_pr_curves.png`, `report/figures/rq3_calibration.png`, `report/figures/rq3_shap_importance.png`, `report/figures/rq3_shap_beeswarm.png`, `report/tables/rq3_*.csv` |
+
+The data is split 80% training / 20% test (stratified, `random_state=42`), so the results are the same on every run.
 
 More steps will be added as the analysis and modelling scripts are written.
