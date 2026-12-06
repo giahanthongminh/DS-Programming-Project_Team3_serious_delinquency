@@ -12,6 +12,5 @@ data/processed/
 # Trained models are rebuilt by the scripts
 models/*.joblib
 
-# Editor and Claude Code settings
+# Editor settings
 .vscode/
-.claude/

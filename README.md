@@ -13,10 +13,10 @@ We use the Kaggle "Give Me Some Credit" data (150,000 borrowers) to study which 
 ## Team
 | Member | Main role |
 |---|---|
-| Hoàng Thanh An | Report and presentation |
-| Đặng Gia Hân | Report and presentation |
-| Nguyễn Thị Diệp Chi | Report and presentation |
-| Nguyễn Duy Hiếu | Data cleaning, analysis, modelling, prediction pilot, Streamlit app |
+| Hoàng Thanh An | Data collection and data preprocessing |
+| Đặng Gia Hân | Data analysis (RQ1 and RQ2) |
+| Nguyễn Thị Diệp Chi | Data modelling (RQ3) |
+| Nguyễn Duy Hiếu | Model deployment (prediction pilot and Streamlit app) |
 
 ## Folders
 ```
