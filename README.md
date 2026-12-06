@@ -37,4 +37,14 @@ pip install -r requirements.txt
 ```
 
 ## How to reproduce
-To be added as the scripts are written.
+Run the scripts from the project folder, in this order:
+
+```bash
+python scripts/preprocess.py     # Step 1: unzip, check and clean the data
+```
+
+| Script | Output |
+|---|---|
+| `scripts/preprocess.py` | `data/processed/cs_training_clean.csv`, `report/figures/data_quality_problems.png`, `report/figures/class_balance.png` |
+
+More steps will be added as the analysis and modelling scripts are written.
