@@ -41,10 +41,14 @@ Run the scripts from the project folder, in this order:
 
 ```bash
 python scripts/preprocess.py     # Step 1: unzip, check and clean the data
+python scripts/rq1_analysis.py   # RQ1: payment history and delinquency
+python scripts/rq2_analysis.py   # RQ2: financial and demographic factors
 ```
 
 | Script | Output |
 |---|---|
 | `scripts/preprocess.py` | `data/processed/cs_training_clean.csv`, `report/figures/data_quality_problems.png`, `report/figures/class_balance.png` |
+| `scripts/rq1_analysis.py` | `report/figures/rq1_rate_by_late_payments.png`, `report/tables/rq1_*.csv` |
+| `scripts/rq2_analysis.py` | `report/figures/rq2_rate_by_group.png`, `report/figures/rq2_odds_ratios.png`, `report/tables/rq2_*.csv` |
 
 More steps will be added as the analysis and modelling scripts are written.
