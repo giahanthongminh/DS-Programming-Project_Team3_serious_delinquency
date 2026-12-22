@@ -5,6 +5,7 @@ author: "Team 3-1"
 fontsize: 12pt
 mainfont: "Times New Roman"
 geometry: margin=2.5cm
+papersize: a4
 ---
 
 # Credit Risk Assessment: Predicting Serious Delinquency
@@ -147,371 +148,109 @@ Result: 149,390 borrowers.]
 ![Figure 2: Class balance of the target variable](figures/class_balance.png){width=55%}
 
 ---
+--- 
 
 # 3. RQ1: Payment History and Serious Delinquency
-<!-- Writer: Hân | ~1.5 pages -->
 
 ## 3.1 Introduction
 
-Past repayment behaviour is an important indicator of credit risk
-because lenders can use it to identify borrowers who may struggle
-with future repayments.
-
-This research question examines how the frequency and severity of
-past late payments relate to serious delinquency within the next
-two years.
-
-The analysis uses three payment-history features:
-`late_30_59_days`, `late_60_89_days`, and `late_90_days`,
-with `delinquent` as the binary outcome variable.
+A single long delay may signal as much risk as several shorter delays. To help lenders distinguish these histories, we compared serious delinquency within two years (`delinquent`) across three past payment counts (`late_30_59_days`, `late_60_89_days` and `late_90_days`).
 
 ## 3.2 Approach
 
-**Descriptive analysis and visualisation.** Borrowers were grouped
-by the number of late payments (0, 1, 2, and 3+). Higher frequencies
-were combined into the 3+ category to avoid sparse observations.
+**Descriptive analysis.** We grouped counts into 0, 1, 2 and 3+ within each delay-duration category to pool rare higher counts. A borrower with zero delays in one category could have delays in another. We used 149,165 complete histories for comparisons and retained all 149,390 borrowers for the overall rate (6.70%).
 
-Serious delinquency rates were calculated for each frequency group
-across the three delay-duration categories. A grouped visualisation
-with a common y-axis scale was used in Figure 3 to facilitate
-comparisons. Borrowers with zero delays in one category may have
-delays in another.
+**Hypothesis testing.** For each delay-duration category, Pearson’s $\chi^2$ test assessed whether the proportion of borrowers who became seriously delinquent was the same across all four frequency groups ($H_0$) or differed in at least one group ($H_1$). Each follow-up test compared one group with the other three combined. To limit false positives, we applied Holm’s correction separately to the three overall tests and the twelve follow-up tests at the 5% level.
 
-A total of 225 borrowers with incomplete payment histories were
-excluded from these comparisons and the regression, leaving 149,165
-borrowers. They were retained when calculating the overall
-delinquency rate (6.70%).
-
-**Hypothesis testing.** For each delay-duration category, a 4 × 2
-contingency table was constructed using four late-payment frequency
-groups (0, 1, 2, and 3+) and two serious delinquency outcomes
-(0 and 1).
-
-Pearson's Chi-square test of independence was selected because both
-variables are categorical. The following hypotheses were tested:
-
-- $H_0$: Late-payment frequency and future serious delinquency
-  are independent.
-- $H_1$: Late-payment frequency and future serious delinquency
-  are associated.
-
-With 3 degrees of freedom and a significance level of
-$\alpha = 0.05$, the unadjusted test rejects $H_0$ if
-$\chi^2 > 7.815$ or, equivalently, $p < 0.05$.
-
-To examine individual frequency groups, twelve one-vs-rest
-Chi-square tests were conducted using 2 × 2 contingency tables
-(df = 1, critical value = 3.841). Each frequency group was compared
-with all remaining groups combined.
-
-Holm's correction was applied separately to the three global tests
-and twelve follow-up tests to control the family-wise error rate.
-
-**Effect size and Chi-square contribution.** Cramér's V was used
-to measure the strength of association, since statistical significance
-alone does not indicate the magnitude of a relationship.
-
-The percentage contribution of each frequency group to the global
-Chi-square statistic was also calculated to identify which groups
-accounted for the largest deviations from independence.
-
-**Multiple logistic regression.** Logistic regression was selected
-because serious delinquency is a binary outcome. All three original
-late-payment counts were included in the same model to account for
-overlapping payment histories.
-
-Adjusted odds ratios were calculated to estimate the change in the
-odds of serious delinquency associated with one additional late
-payment in each delay-duration category, holding the other two
-late-payment counts constant.
+**Regression.** We modelled the binary outcome using logistic regression with all three original counts. Each odds ratio (OR) compares borrowers one delay apart in one delay-duration category, holding the other two counts fixed.
 
 ## 3.3 Analysis
 
-The following code summarizes the main RQ1 analysis pipeline:
-
-```python
-df = pd.read_csv(CLEAN_CSV).dropna(subset=["delinquent"])
-rates = rate_table(df)
-tests, details = chi_square_tests(rates)
-odds = logistic_regression(df)
-plot_rates(rates, 100 * df["delinquent"].mean())
-```
-
-To reproduce all RQ1 results, run the following commands
-from the repository root after installing the dependencies:
+Run these commands from the repository root to reproduce [RQ1](../scripts/rq1_analysis.py) and [RQ2](../scripts/rq2_analysis.py).
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python scripts/preprocess.py
 python scripts/rq1_analysis.py
+python scripts/rq2_analysis.py
 ```
 
-*Full source code: [rq1_analysis.py](../scripts/rq1_analysis.py).*
+![](figures/rq1_rate_by_late_payments.png){width=100%}
 
-*Generated outputs: `report/figures/rq1_rate_by_late_payments.png`
-and `report/tables/rq1_*.csv`.*
+Figure 3. [Two-year delinquency rates](tables/rq1_rates.csv) by delay frequency on a common scale.
 
-![Serious delinquency by payment history](figures/rq1_rate_by_late_payments.png)
+\newpage
 
-*Figure 3. Serious delinquency rate by late-payment frequency and delay duration.*
+Figure 3 shows that the delinquency rate rose in all three delay durations. Borrowers with one 90+ day delay had a higher observed rate (33.7%) than those with two 30–59 day delays (26.5%). Within the 90+ day band, the rate reached 61.7% for three or more delays.
 
-Figure 3 reveals a consistent increase in serious delinquency rates
-as late-payment frequency increases across all three delay-duration
-categories. All groups with at least one late payment exceed the
-overall delinquency rate of 6.70%.
+Table 1. [Overall tests](tables/rq1_chi_square.csv) and [adjusted odds ratios](tables/rq1_odds_ratios.csv) per additional delay.
 
-Even a single late payment is associated with substantial differences
-in delinquency rates: 15.0% for 30–59 days, 31.0% for 60–89 days,
-and 33.7% for 90+ days. Among borrowers with three or more late
-payments, these rates reach 39.3%, 58.6%, and 61.7%, respectively.
-
-These patterns suggest that both the frequency and severity of past
-late payments are associated with future serious delinquency.
-
-*Table 1: Global tests and adjusted odds ratios (149,165 borrowers)*
-
-| Delay duration | $\chi^2$ | df | Cramér's V | Holm $p$ | Odds ratio |
-|:----------|---------:|---:|-----------:|---------:|-----------:|
+| Days late | $\chi^2$ | df | Cramér’s V | Holm $p$ | Adjusted OR |
+|:-----------|----------:|---:|-----------:|---------:|------------:|
 | 30–59 | 11,467.925 | 3 | 0.277 | < 0.001 | 1.780 |
 | 60–89 | 11,596.445 | 3 | 0.279 | < 0.001 | 2.219 |
-| 90+   | 18,057.115 | 3 | 0.348 | < 0.001 | 2.465 |
+| 90+ | 18,057.115 | 3 | 0.348 | < 0.001 | 2.465 |
 
-*Sources: [Global Chi-square tests](tables/rq1_chi_square.csv)
-and [adjusted odds ratios](tables/rq1_odds_ratios.csv).*
+All three overall tests and all twelve [follow-up tests](tables/rq1_chi_square_by_frequency.csv) rejected independence (Holm-adjusted $p < 0.001$). Cramér’s V measures the strength of this association. It was highest for delays of 90+ days (0.348). Each additional delay of this duration was associated with 2.465 times the odds of serious delinquency, holding the other delay counts fixed.
 
-All three global tests and twelve
-[one-vs-rest follow-up tests](tables/rq1_chi_square_by_frequency.csv)
-rejected independence (Holm-adjusted $p < 0.001$).
+Table 2. [Share of each band’s total $\chi^2$](tables/rq1_chi_square_by_frequency.csv) by number of late payments.
 
-Cramér's V indicates that 90+ days late has the strongest association
-with serious delinquency (0.348), compared with 30–59 days (0.277)
-and 60–89 days (0.279).
+| Days late | 0 delays | 1 delay | 2 delays | 3+ delays |
+|:-----------|---------:|--------:|---------:|----------:|
+| 30–59 | 12.0% | 16.0% | 25.7% | **46.3%** |
+| 60–89 | 4.5% | **47.6%** | 29.6% | 18.4% |
+| 90+ | 4.9% | 34.4% | 26.1% | **34.5%** |
 
-The adjusted odds ratios show a similar pattern. Holding the other
-two late-payment counts constant, one additional late payment is
-associated with a 78.0%, 121.9%, and 146.5% increase in the odds of
-serious delinquency for the three delay-duration categories,
-respectively.
-
-*Table: Percentage contribution to global Chi-square by late payment frequency.*
-
-| Delay duration | 0 times | 1 time | 2 times | 3+ times |
-|---|---:|---:|---:|---:|
-| 30–59 days | 12.0% | 16.0% | 25.7% | **46.3%** |
-| 60–89 days | 4.5% | **47.6%** | 29.6% | 18.4% |
-| 90+ days | 4.9% | 34.4% | 26.1% | **34.5%** |
-
-*Source: [Chi-square contribution by frequency](tables/rq1_chi_square_by_frequency.csv), `contribution_percent` column.*
-The largest shares came from 3+ delays at 30–59 days (46.3%) and one delay at 60–89 days (47.6%). At 90+ days, one delay (34.4%) nearly matched 3+ (34.5%). The larger group size (5,232 versus 1,271) offset the lower rate (33.72% versus 61.68%).
+Table 2 shows how much each group contributed to the difference between observed counts and those expected under independence. For delays of 90+ days, the contributions of the one-delay and 3+ groups were nearly equal (34.4% and 34.5%). The one-delay group had a lower delinquency rate (33.72% versus 61.68%) but contained over four times as many borrowers (5,232 versus 1,271).
 
 ## 3.4 Discussion
 
-Payment history appears to be an important indicator of future credit
-risk. Across all delay-duration categories, 21.99% of borrowers with
-any late payment became seriously delinquent, compared with 2.74%
-of those who were never late. This represents an approximately
-eightfold difference in observed delinquency rates.
+Among borrowers with complete histories, 21.99% of those with any late payment became seriously delinquent, about eight times the rate among those who were never late (2.74%). Frequency showed a consistent pattern. Severity was less clear for two delays, where rates were similar for 60–89 and 90+ days (50.18% and 49.90%).
 
-Both the frequency and severity of late payments are associated with
-future serious delinquency. However, longer delays do not consistently
-correspond to higher observed rates. For example, among borrowers
-with two late payments, rates were similar for 60–89 and 90+ days
-(50.18% and 49.90%, respectively).
-
-The regression results further suggest that each delay-duration
-category provides information about credit risk after accounting
-for the other two late-payment counts. However, the regression does not control for other financial or demographic characteristics. Additionally, the excluded borrowers
-with incomplete payment histories had a delinquency rate of 60.44%,
-which may limit the generalizability of the findings.
-
-Overall, past repayment behaviour is a useful indicator of future
-serious delinquency, but the observed associations do not establish
-causation.
-
----
+These comparisons involve overlapping groups as borrowers could appear in several duration categories. The regression accounts for this overlap but omits age and income. The excluded borrowers had a delinquency rate of 60.44%, so the results may not apply to borrowers with incomplete payment histories.
 
 # 4. RQ2: Financial and Demographic Characteristics
 
 ## 4.1 Introduction
 
-This research question examines how borrowers' financial and demographic characteristics, including credit utilization, debt ratio,
-monthly income, open credit lines, real estate loans, age and number
-of dependents are associated with serious delinquency within the
-next two years.
-
-
+This research question examines how borrowers’ financial and demographic characteristics, including credit utilization, debt ratio, monthly income, open credit lines, real estate loans, age and number of dependents are associated with serious delinquency within the next two years.
 ## 4.2 Approach
 
-**Descriptive analysis and visualisation.** Borrowers were divided
-into quintiles (Q1–Q5), representing five approximately equally sized
-groups ordered from the lowest to the highest values. Identical values
-were kept together to avoid separating borrowers with the same
-characteristics.
+**Descriptive analysis.** We grouped credit utilization, debt ratio, monthly income, open credit lines and age into quintiles from lowest to highest. Tied values stayed together, so group sizes varied. Many borrowers had no real estate loans or no dependents, so we grouped these counts as 0, 1, 2 or 3+. Figure 4 uses the same scale for all seven characteristics.
 
-Real estate loans and dependents were grouped by counts
-(0, 1, 2, and 3+) because they are discrete variables with many
-repeated values and zeros.
+**Hypothesis testing.** For each characteristic, a two-sided Mann–Whitney U test compared borrowers who became seriously delinquent with those who did not. Ranks limit the influence of extreme values. We used all available values for each test and applied Holm’s correction across the seven tests at the 5% level. A positive rank-biserial correlation ($r$) means that borrowers who later became seriously delinquent tended to have higher values. A negative value indicates the reverse.
 
-Serious delinquency rates were calculated for each group using
-available observations. Figure 4 uses a common y-axis scale and
-the overall delinquency rate of 6.70% as a reference to facilitate
-comparisons.
-
-**Hypothesis testing.** Two-sided Mann–Whitney U tests were selected
-because several variables have skewed distributions and extreme
-values. Unlike a mean-based test, this method compares ranks.
-
-For each characteristic, the following hypotheses were tested:
-
-- $H_0$: The distributions of the characteristic are identical
-  between borrowers with and without serious delinquency.
-- $H_1$: Values of the characteristic tend to rank differently
-  between the two outcome groups.
-
-Holm's correction was applied across the seven tests to control
-the family-wise error rate at $\alpha = 0.05$.
-
-**Effect size.** Rank-biserial correlation ($r$) was used to measure
-the direction and magnitude of the marginal association. Positive
-values indicate higher ranks among seriously delinquent borrowers,
-while negative values indicate lower ranks.
-
-**Multiple logistic regression.** Logistic regression was selected
-because serious delinquency is a binary outcome. All seven
-characteristics were included in the same model to estimate their
-adjusted associations.
-
-Credit utilization, debt ratio and monthly income were transformed
-using $\log(1+x)$ to reduce right skew while retaining zero values.
-All predictors were then standardized to make their units comparable.
-
-Each adjusted odds ratio (OR) represents the change in the odds of
-serious delinquency associated with a one-standard-deviation increase
-on the fitted scale, holding the other six predictors constant.
-
-The regression was restricted to 119,996 borrowers with complete
-observations across all seven predictors.
-
+**Regression.** We fitted all seven predictors in a logistic regression model for the binary outcome using 119,996 complete records. We applied $\log(1+x)$ to utilization, debt ratio and income to reduce the influence of very large values while retaining zeros. We standardized each predictor so that its OR represents a one-standard-deviation (SD) increase after any transformation, holding the other six predictors fixed.
 
 ## 4.3 Analysis
 
-The following code summarizes the main RQ2 analysis pipeline:
+The [RQ2 script](../scripts/rq2_analysis.py) in Section 3.3 generates both figures and the three linked tables.
 
-```python
-df = pd.read_csv(CLEAN_CSV).dropna(subset=["delinquent"])
-rates = rate_by_group(df)
-tests = mann_whitney_tests(df)
-odds = logistic_regression(df)
+![](figures/rq2_rate_by_group.png){width=100%}
 
-plot_rates(rates, 100 * df["delinquent"].mean())
-plot_odds_ratios(odds, tests)
-```
+Figure 4. [Delinquency rates](tables/rq2_rates.csv) by quintile (blue) or count (green).
 
-To reproduce all RQ2 results, run the following commands from
-the repository root:
+The largest difference between adjacent quintiles was in credit utilization. The delinquency rate rose from 6.95% in Q4 to 20.00% in Q5, which is nearly three times the overall rate.
 
-```bash
-pip install -r requirements.txt
-python scripts/preprocess.py
-python scripts/rq2_analysis.py
-```
+Rates fell steadily from the lowest to highest quintiles of age (10.58% to 2.43%) and income (9.10% to 4.50%). They rose from 5.88% for borrowers with no dependents to 9.25% for those with three or more.
 
-*Full source code: [rq2_analysis.py](../scripts/rq2_analysis.py).*
+![](figures/rq2_odds_ratios.png){width=100%}
 
-*Generated outputs: `report/figures/rq2_*.png` and
-`report/tables/rq2_*.csv`.*
+Figure 5. [Rank-biserial correlations](tables/rq2_mann_whitney.csv) and [adjusted ORs](tables/rq2_odds_ratios.csv) per SD. The dashed line marks equal odds on the logarithmic scale.
 
-![Serious delinquency rates by financial and demographic characteristics](figures/rq2_rate_by_group.png){width=96%}
+All seven rank tests yielded Holm-adjusted $p < 0.001$, but their effect sizes varied. Credit utilization had the largest absolute rank-biserial correlation ($r=0.558$), followed by age ($r=-0.271$). Median utilization was 83.6% among borrowers who became seriously delinquent and 13.3% among those who did not.
 
-*Figure 4. Serious delinquency rates by quintile or count.*
-
-*Source: [Grouped delinquency rates](tables/rq2_rates.csv).*
-
-
-Figure 4 reveals several distinct patterns across borrowers'
-financial and demographic characteristics.
-
-Credit utilization shows the most pronounced increase, with the
-delinquency rate rising from 6.95% in Q4 to 20.00% in Q5, nearly
-three times the overall rate of 6.70%.
-
-Monthly income and age exhibit consistent downward trends.
-Delinquency rates decrease from 9.10% to 4.50% across income
-quintiles and from 10.58% to 2.43% across age quintiles.
-Conversely, rates increase from 5.88% among borrowers with no
-dependents to 9.25% among those with three or more dependents.
-
-Debt ratio, open credit lines and real estate loans exhibit
-non-monotonic patterns. The highest delinquency rate for debt
-ratio occurs in Q4 (9.91%), while the lowest rates for open
-credit lines and real estate loans occur among borrowers with
-8–9 credit lines (5.31%) and one real estate loan (5.25%),
-respectively.
-
-
-![Marginal rank correlations and adjusted odds ratios](figures/rq2_odds_ratios.png){width=82%}
-
-*Figure 5. Rank-biserial correlations and adjusted odds ratios
-per standard deviation on a logarithmic axis.*
-*Sources: [Mann–Whitney U test results](tables/rq2_mann_whitney.csv)
-and [adjusted odds ratios](tables/rq2_odds_ratios.csv).*
-
-All seven Mann–Whitney U tests rejected their null hypotheses
-(Holm-adjusted $p < 0.001$). However, the magnitude of the
-associations varied considerably.
-
-Credit utilization showed the strongest marginal association
-($r = 0.558$), followed by age ($r = -0.271$). Median credit
-utilization was 83.6% among seriously delinquent borrowers,
-compared with 13.3% among non-delinquent borrowers.
-
-Credit utilization also showed the strongest adjusted association
-(OR = 2.648), corresponding to 164.8% higher odds of serious
-delinquency per standard-deviation increase on the transformed
-scale, holding the other predictors constant.
-
-Higher age (OR = 0.822) and monthly income (OR = 0.832)
-were associated with lower adjusted odds, while dependents
-(OR = 1.093) showed a positive adjusted association.
-
-Notably, debt ratio, open credit lines and real estate loans
-changed association direction between the marginal rank analysis
-and the adjusted regression.
-
+Holding the other six characteristics fixed, a one-SD increase in log-transformed utilization corresponded to 2.648 times the odds of serious delinquency. Higher age (OR 0.822) and income (OR 0.832) remained associated with lower odds.
 
 ## 4.4 Discussion
 
-Credit utilization emerged as the most strongly associated
-characteristic in both the marginal and adjusted analyses.
-High utilization may reflect limited remaining borrowing capacity,
-making it a useful indicator of potential financial pressure.
+Credit utilization showed the strongest association in both analyses. It captures how much of a borrower’s credit limit is already in use. Two borrowers with the same balance may therefore have very different amounts of credit available.
 
-Age and monthly income showed consistent negative associations,
-while a higher number of dependents was associated with greater
-credit risk. These findings suggest that both financial resources
-and household characteristics provide relevant information for
-credit risk assessment.
+Debt ratio illustrates why a single OR can obscure the pattern across groups. Its marginal association was weakly positive ($r=0.045$), yet its adjusted OR was 0.838. The observed rate peaked in Q4 (9.91%) and fell in Q5 (5.53%). Open credit lines and real estate loans showed the opposite sign reversal, with rates lowest at 8–9 credit lines and one real estate loan.
 
-However, the direction reversals observed for debt ratio, open
-credit lines and real estate loans demonstrate that marginal
-associations may differ from adjusted associations. Shared
-information among predictors, differences in analysis samples
-and nonlinear relationships may contribute to these discrepancies.
+A single OR assumes a constant change in log-odds per SD. This can hide changes in direction. For example, delinquency peaked at 9.91% in debt-ratio Q4 and fell to 5.53% in Q5. Rates were lowest for borrowers with 8–9 open credit lines or one real estate loan.
 
-The logistic regression assumes a linear relationship between
-each fitted predictor and the log-odds of serious delinquency,
-which may not fully capture the non-monotonic patterns observed
-in Figure 4.
-
-Furthermore, the regression excludes borrowers with missing
-predictors and does not control for past payment history.
-Delinquency rates differed between borrowers with missing and
-reported income (5.66% versus 6.95%), potentially limiting the
-generalizability of the results.
-
-Overall, credit utilization demonstrated the strongest association
-with future serious delinquency among the seven characteristics
-examined. These observational associations do not establish causation.
+The regression also used a smaller sample than the rank tests. Borrowers with missing income had a lower delinquency rate than those reporting income (5.66% versus 6.95%). Excluding them may limit how well the results apply to all borrowers. The model omits payment history, and neither study establishes causation.
 
 ---
 
