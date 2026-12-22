@@ -1,0 +1,3 @@
+test,table_size,dof,alpha,critical_value,decision_rule
+Global,4 x 2,3,0.05,7.8147279032511765,Reject H0 if chi2 > critical_value (unadjusted)
+One vs rest,2 x 2,1,0.05,3.8414588206941205,Reject H0 if chi2 > critical_value (unadjusted)

@@ -1,34 +1,37 @@
-variable,group,borrowers,min_value,max_value,rate_percent
-Credit utilization,Q1 lowest,29830,0.0,0.019,1.954
-Credit utilization,Q2,29830,0.019,0.083,1.659
-Credit utilization,Q3,29829,0.083,0.27,2.93
-Credit utilization,Q4,29830,0.27,0.691,6.953
-Credit utilization,Q5 highest,29830,0.691,8.852,20.0
-Debt ratio,Q1 lowest,29878,0.0,0.136,6.182
-Debt ratio,Q2,29879,0.136,0.289,5.68
-Debt ratio,Q3,29877,0.289,0.469,6.199
-Debt ratio,Q4,29878,0.469,4.056,9.914
-Debt ratio,Q5 highest,29878,4.064,329664.0,5.526
-Monthly income,Q1 lowest,24987,0.0,3000.0,9.105
-Monthly income,Q2,23104,3001.0,4550.0,8.6
-Monthly income,Q3,24017,4551.0,6310.0,7.012
-Monthly income,Q4,24041,6311.0,9083.0,5.52
-Monthly income,Q5 highest,24020,9084.0,3008750.0,4.505
-Open credit lines,Q1 lowest,33079,0.0,4.0,9.329
-Open credit lines,Q2,39764,5.0,7.0,5.834
-Open credit lines,Q3,23914,8.0,9.0,5.311
-Open credit lines,Q4,24949,10.0,12.0,5.96
-Open credit lines,Q5 highest,27684,13.0,58.0,6.668
-Real estate loans,0,55579,0.0,0.0,8.375
-Real estate loans,1,52338,1.0,1.0,5.25
-Real estate loans,2,31521,2.0,2.0,5.599
-Real estate loans,3+,9952,3.0,54.0,8.451
-Age,Q1 lowest,31747,21.0,39.0,10.581
-Age,Q2,30505,40.0,48.0,8.402
-Age,Q3,28995,49.0,56.0,7.153
-Age,Q4,29736,57.0,65.0,4.449
-Age,Q5 highest,28407,66.0,109.0,2.429
-Dependents,0,86392,0.0,0.0,5.879
-Dependents,1,26314,1.0,1.0,7.354
-Dependents,2,19520,2.0,2.0,8.115
-Dependents,3+,13336,3.0,20.0,9.246
+variable,group_type,group,borrowers,delinquent,min_value,max_value,rate_percent
+Credit utilization,Quintile,Q1 lowest,29830,583,0.0,0.019396475,1.954408313778076
+Credit utilization,Quintile,Q2,29830,495,0.019397099,0.083055564,1.6594032852832719
+Credit utilization,Quintile,Q3,29829,874,0.08305824,0.269562484,2.930034530155218
+Credit utilization,Quintile,Q4,29830,2074,0.269583364,0.691252026,6.952732148843446
+Credit utilization,Quintile,Q5 highest,29830,5966,0.691272715,8.851851852,20.0
+Debt ratio,Quintile,Q1 lowest,29878,1847,0.0,0.136454582,6.1818060111118545
+Debt ratio,Quintile,Q2,29879,1697,0.136458333,0.289142172,5.6795742829411955
+Debt ratio,Quintile,Q3,29877,1852,0.28915381,0.469468676,6.198748200957258
+Debt ratio,Quintile,Q4,29878,2962,0.469469738,4.055555556,9.91364883861035
+Debt ratio,Quintile,Q5 highest,29878,1651,4.063872255,329664.0,5.525804940089698
+Monthly income,Quintile,Q1 lowest,24987,2275,0.0,3000.0,9.104734461920199
+Monthly income,Quintile,Q2,23104,1987,3001.0,4550.0,8.600242382271468
+Monthly income,Quintile,Q3,24017,1684,4551.0,6310.0,7.0117000458008905
+Monthly income,Quintile,Q4,24041,1327,6311.0,9083.0,5.5197371157605755
+Monthly income,Quintile,Q5 highest,24020,1082,9084.0,3008750.0,4.504579517069109
+Open credit lines,Quintile,Q1 lowest,33079,3086,0.0,4.0,9.329181656035551
+Open credit lines,Quintile,Q2,39764,2320,5.0,7.0,5.83442309626798
+Open credit lines,Quintile,Q3,23914,1270,8.0,9.0,5.3106966630425685
+Open credit lines,Quintile,Q4,24949,1487,10.0,12.0,5.960158723796545
+Open credit lines,Quintile,Q5 highest,27684,1846,13.0,58.0,6.668111544574483
+Real estate loans,Count,0,55579,4655,0.0,0.0,8.375465553536406
+Real estate loans,Count,1,52338,2748,1.0,1.0,5.250487217700332
+Real estate loans,Count,2,31521,1765,2.0,2.0,5.599441642079883
+Real estate loans,Count,3+,9952,841,3.0,54.0,8.45056270096463
+Age,Quintile,Q1 lowest,31747,3359,21.0,39.0,10.580527293917536
+Age,Quintile,Q2,30505,2563,40.0,48.0,8.401901327651204
+Age,Quintile,Q3,28995,2074,49.0,56.0,7.152957406449388
+Age,Quintile,Q4,29736,1323,57.0,65.0,4.4491525423728815
+Age,Quintile,Q5 highest,28407,690,66.0,109.0,2.428978772837681
+Dependents,Count,0,86392,5079,0.0,0.0,5.879016575608852
+Dependents,Count,1,26314,1935,1.0,1.0,7.353500038002585
+Dependents,Count,2,19520,1584,2.0,2.0,8.114754098360656
+Dependents,Count,3+,13336,1233,3.0,20.0,9.245650869826035
+Income status,Availability,Missing,29221,1654,,,5.660312788747818
+Income status,Availability,Reported,120169,8355,,,6.952708269187561
+All borrowers,Overall,Overall,149390,10009,,,6.6999129794497625
