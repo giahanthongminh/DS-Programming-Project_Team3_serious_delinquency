@@ -306,14 +306,14 @@ Table 3: Model performance on the test set
 | Logistic regression | 0.852 | 0.388 | 0.0502 | **0.430** | 0.439 | 0.434 |
 | Random forest | 0.863 | 0.403 | 0.0490 | 0.375 | **0.549** | 0.446 |
 | **Gradient boosting** | **0.865** | **0.409** | **0.0488** | 0.387 | 0.541 | **0.451** |
-![Figure 6: ROC and precision-recall curves of the three models on the test set](figures/rq3_roc_pr_curves.png){width=90%}
-Table 4: Confusion matrix of the gradient boosting model on the test set
 
+![Figure 6: ROC and precision-recall curves of the three models on the test set](figures/rq3_roc_pr_curves.png){width=90%}
+
+Table 4: Confusion matrix of the gradient boosting model on the test set
 | | Predicted not delinquent | Predicted delinquent |
 |---|---|---|
 | **Actually not delinquent** | 26,156 | 1,720 |
 | **Actually delinquent** | 918 | 1,084 |
-
 ![Figure 7: SHAP values of the gradient boosting model for 2,000 test borrowers](figures/rq3_shap_beeswarm.png){width=75%}
 
 The most important feature is credit utilization (mean |SHAP| = 0.727),
@@ -429,9 +429,9 @@ python scripts/predict.py --utilization 0.8 --age 35 --late-30-59 2 --late-60-89
 # 9. References
 <!-- max 1 page -->
 
-[Kaggle dataset; pandas; scikit-learn; statsmodels; SciPy; SHAP;
-Streamlit; other sources, in one consistent citation style.]
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
+
+Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, *30*, 4765–4774.
 ---
 
 # 11. Appendix
