@@ -307,14 +307,15 @@ Table 3: Model performance on the test set
 | Random forest | 0.863 | 0.403 | 0.0490 | 0.375 | **0.549** | 0.446 |
 | **Gradient boosting** | **0.865** | **0.409** | **0.0488** | 0.387 | 0.541 | **0.451** |
 
-![Figure 6: ROC and precision-recall curves of the three models on the test set](figures/rq3_roc_pr_curves.png){width=90%}
+![Figure 6: ROC and precision-recall curves of the three models on the test set](figures/rq3_roc_pr_curves.png)
 
 Table 4: Confusion matrix of the gradient boosting model on the test set
 | | Predicted not delinquent | Predicted delinquent |
 |---|---|---|
 | **Actually not delinquent** | 26,156 | 1,720 |
 | **Actually delinquent** | 918 | 1,084 |
-![Figure 7: SHAP values of the gradient boosting model for 2,000 test borrowers](figures/rq3_shap_beeswarm.png){width=75%}
+
+![Figure 7: SHAP values of the gradient boosting model for 2,000 test borrowers](figures/rq3_shap_beeswarm.png)
 
 The most important feature is credit utilization (mean |SHAP| = 0.727),
 followed by times 30–59 days late (0.311), age (0.245) and times 90+ days
