@@ -1,0 +1,25 @@
+# Streamlit settings for this project (used when the app is started from the project folder)
+
+[server]
+# Do not ask for an email address the first time Streamlit runs
+showEmailPrompt = false
+
+[browser]
+# Do not send usage statistics to Streamlit
+gatherUsageStats = false
+
+# "Green finance" look: white page, light green-grey cards, deep green main colour
+[theme]
+base = "light"
+primaryColor = "#0b7a4b"
+linkColor = "#0b7a4b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f7f4"
+textColor = "#1a1a1a"
+borderColor = "#d5e3da"
+font = "sans-serif"
+baseRadius = "medium"
+metricValueFontSize = "2.6rem"
+metricValueFontWeight = 700
+chartCategoricalColors = ["#0b7a4b", "#c2410c", "#2563eb", "#a16207", "#7c3aed"]
+dataframeHeaderBackgroundColor = "#e3eee7"
