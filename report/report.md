@@ -1,29 +1,11 @@
----
-title: "Credit Risk Assessment: Predicting Serious Delinquency"
-subtitle: "DATA2010 – Data Science Programming | Phase 2 Final Report"
-author: "Team 3-1"
-fontsize: 12pt
-mainfont: "Times New Roman"
-geometry: margin=2.5cm
-papersize: a4
----
-
 # Credit Risk Assessment: Predicting Serious Delinquency
 
 **Course:** DATA2010 – Data Science Programming  
 **Team:** Team 3-1  
 **Team Leader:** [Name]  
-**Team Members:**
-
-- Hoàng Thanh An – Data Collection and Preprocessing
-- Đặng Gia Hân – Data Analysis (RQ1, RQ2)
-- Nguyễn Thị Diệp Chi – Data Modelling (RQ3)
-- Nguyễn Duy Hiếu – Model Deployment (Pilot and Streamlit App)
-
+**Team Members:** Đặng Gia Hân, Hoàng Thanh An, Nguyễn Thị Diệp Chi, Nguyễn Duy Hiếu
 **GitHub Repository:** [Insert GitHub URL]  
 **Reproduce this report:** `python generate_report.py`
-
----
 
 <!-- MAIN REPORT: Sections 1–7, minimum 5 pages, maximum 10 pages, including all figures and tables -->
 
@@ -258,43 +240,122 @@ The regression also used a smaller sample than the rank tests. Borrowers with mi
 <!-- Writers: Chi (5.1–5.4), Hiếu (5.5) | ~2.5 pages -->
 
 ## 5.1 Introduction
-
-[Why prediction matters for lending decisions. Features used: 11 features
-including `income_missing`.]
-
+RQ1 and RQ2 showed that several borrower characteristics are linked to
+serious delinquency, but each was studied separately. A lender needs one
+number for each applicant: the probability that this person will become
+90+ days past due. RQ3 asks how accurately machine learning models can
+estimate this probability, and which model performs best. All models use
+the same 11 features: the ten borrower characteristics from Table 1 and the
+`income_missing` flag created in Section 2.
 ## 5.2 Approach
+**Models.** We compare three models of increasing flexibility:
 
-[Models: logistic regression, random forest, gradient boosting, and why
-each was chosen. 80/20 stratified split; 5-fold cross-validation;
-imputation inside the pipeline; no class weights; threshold chosen by F1
-on out-of-fold predictions. Metrics: ROC-AUC, PR-AUC, Brier score,
-precision, recall, F1. Explain why accuracy is not used.]
+- **Logistic regression** is a simple and easy to explain baseline. Each
+  feature gets one weight. Income, debt ratio and the other skewed
+  features are log-transformed and standardised first.
+- **Random forest** averages 200 decision trees, each trained on a random
+  sample of the data. It can capture non-linear effects and interactions
+  between features. Each leaf needs at least 20 borrowers to limit
+  overfitting.
+- **Gradient boosting** (`HistGradientBoostingClassifier`) builds up to
+  300 trees one after another. Each new tree corrects the errors of the
+  trees before it. A small learning rate (0.05) makes the model learn
+  slowly and reduces overfitting.
+
+**Training and validation.** The cleaned data is split into a training set
+(80%, 119,512 borrowers) and a test set (20%, 29,878 borrowers). The split
+is stratified, so both sets keep the 6.70% delinquency rate. It uses
+`random_state=42`, so the results are identical on every run. The models
+are compared with 5-fold stratified cross-validation on the training set,
+and the model with the highest mean ROC-AUC is selected. The test set is
+used only once, at the end.
+
+**Avoiding data leakage.** Missing values are filled with the median
+inside each model pipeline. The median is therefore learned from the
+training folds only, and no information from the validation or test data
+enters the model.
+
+**Class imbalance and threshold.** Only 6.7% of borrowers are delinquent.
+A model that predicts "not delinquent" for everyone would reach 93.3%
+accuracy but find no risky borrowers, so we do not use accuracy. We also
+do not reweight the classes, because this would make the predicted
+probabilities too high, and the pilot needs realistic probabilities.
+Instead, we choose the decision threshold that gives the highest F1 score
+on the out-of-fold training predictions. This gives a threshold of
+**0.20**.
+
+**Metrics.**
+
+- **ROC-AUC:** how well the model ranks risky borrowers above safe ones.
+- **PR-AUC:** how well the model finds the rare delinquent class.
+- **Brier score:** the error of the predicted probabilities. Lower is
+  better.
+- **Precision and recall at the 0.20 threshold:** how many flagged
+  borrowers are truly delinquent, and how many delinquent borrowers are
+  flagged.
+
+**Explanation.** We use SHAP values (Lundberg & Lee, 2017) on 2,000 test
+borrowers to show which features drive the final model's predictions.
 
 ## 5.3 Analysis
-
-```python
-[Short code snippet of the model pipelines]
-```
-
 *Code: `scripts/rq3_models.py` → output `models/credit_model.joblib`*
 
-Table 2: Model performance on the test set (from `tables/rq3_test_results.csv`)
-
+Table 3: Model performance on the test set 
 | Model | ROC-AUC | PR-AUC | Brier | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| Logistic regression | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Random forest | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Gradient boosting | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Logistic regression | 0.852 | 0.388 | 0.0502 | **0.430** | 0.439 | 0.434 |
+| Random forest | 0.863 | 0.403 | 0.0490 | 0.375 | **0.549** | 0.446 |
+| **Gradient boosting** | **0.865** | **0.409** | **0.0488** | 0.387 | 0.541 | **0.451** |
+![Figure 6: ROC and precision-recall curves of the three models on the test set](figures/rq3_roc_pr_curves.png){width=90%}
+Table 4: Confusion matrix of the gradient boosting model on the test set
 
-![Figure 6: ROC and precision-recall curves](figures/rq3_roc_pr_curves.png){width=90%}
+| | Predicted not delinquent | Predicted delinquent |
+|---|---|---|
+| **Actually not delinquent** | 26,156 | 1,720 |
+| **Actually delinquent** | 918 | 1,084 |
 
-![Figure 7: SHAP values of the final model](figures/rq3_shap_beeswarm.png){width=75%}
+![Figure 7: SHAP values of the gradient boosting model for 2,000 test borrowers](figures/rq3_shap_beeswarm.png){width=75%}
 
+The most important feature is credit utilization (mean |SHAP| = 0.727),
+followed by times 30–59 days late (0.311), age (0.245) and times 90+ days
+late (0.204). Monthly income (0.076), dependents (0.019) and the
+`income_missing` flag (0.013) matter least.
 ## 5.4 Discussion
+**Best model.** Gradient boosting is the best model on almost every
+metric. It has the highest ROC-AUC, PR-AUC and F1 and the lowest Brier
+score, so it is used in the pilot. The gap to random forest is very small
+(0.002 ROC-AUC). It is also similar to the spread between the
+cross-validation folds, so the two tree models perform about equally well.
+Logistic regression is only about 0.013 ROC-AUC lower and is much easier
+to explain. The flexible models therefore give a real but modest
+improvement.
 
-[Best model and why; confusion matrix interpretation; main features from
-SHAP; limitations: class imbalance, small gap between models,
-possible overfitting.]
+**What the numbers mean in practice.** At the 0.20 threshold, the model
+flags 9.4% of test borrowers. It finds 1,084 of the 2,002 delinquent
+borrowers (recall 54.1%). About 2 out of 5 flagged borrowers are truly
+delinquent (precision 38.7%). This is almost six times the base rate of
+6.7%, but 918 delinquent borrowers are still missed and 1,720 safe
+borrowers are flagged. The Brier score of 0.0488 is lower than 0.0625,
+the score of always predicting the average rate, so the probabilities are
+informative. Logistic regression has higher precision only because it
+flags fewer borrowers (6.8%), which also lowers its recall.
+
+**Consistency with RQ1 and RQ2.** SHAP confirms the earlier findings.
+Past late payments and high credit utilization push the predicted risk up
+the most, and older age pushes it down. Income adds little once these
+features are known.
+
+**Limitations.**
+
+- PR-AUC is only about 0.41, so the model is far from perfect at finding
+  the rare delinquent class.
+- The threshold of 0.20 maximises F1, which treats a missed delinquent
+  borrower and a false alarm as equally costly. A real lender would set
+  the threshold from its own costs.
+- The cross-validation and test results are very close, so we see no sign
+  of overfitting. However, all results come from one dataset with an
+  unknown time period, so performance on new borrowers is not guaranteed.
+- SHAP explains what the model uses, not what causes delinquency.
 
 ## 5.5 Pilot
 
