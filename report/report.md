@@ -320,22 +320,16 @@ dataset with an unknown time period. SHAP explains what the model uses, not
 what causes delinquency.
 
 ## 5.5 Pilot
+The pilot, `scripts/predict.py`, is a command-line program that uses the saved
+model to score one borrower or a whole CSV file. It returns the probability of
+serious delinquency, a risk grade (Low under 5%, Medium, High from 20%) and a
+suggested decision. For a single borrower, it also gives the three main reasons.
 
-[Purpose: command-line tool that scores one borrower or a CSV file.
-Workflow: input → validation → saved model → probability, risk grade,
-suggested decision, top 3 reasons (SHAP).]
-
-```bash
-python scripts/predict.py --utilization 0.8 --age 35 --late-30-59 2 --late-60-89 0 --late-90 0 --debt-ratio 0.4 --income 4000 --open-lines 6 --real-estate 1 --dependents 2
-```
-
-```text
-[Example output]
-```
-
-*Code: `scripts/predict.py` | Tests: `tests/test_predict.py`*
-
----
+For example, a 35-year-old borrower who uses 80% of their credit limit and has
+been 30–59 days late twice gets a probability of **21.6%**, a **High** risk
+grade and the suggestion "Review carefully". For the 101,503 borrowers in the
+Kaggle test file, the pilot grades 69.7% as Low, 21.0% as Medium and 9.3% as
+High risk.
 
 # 6. Conclusion
 <!-- Writer: Chi | ~1 page -->
@@ -373,28 +367,25 @@ python scripts/predict.py --utilization 0.8 --age 35 --late-30-59 2 --late-60-89
 ---
 
 # 8. Team Information and Contribution Statement
-<!-- Writer: Chi | max 1 page -->
 
 **Team Leader:** [Name]
 
 | Team Member | Role | Responsibilities | Contributions |
-|---|---|---|---|
-| Hoàng Thanh An | Data Collection and Preprocessing | [ ] | [ ] |
-| Đặng Gia Hân | Data Analysis | [ ] | [ ] |
-| Nguyễn Thị Diệp Chi | Data Modelling | [ ] | [ ] |
-| Nguyễn Duy Hiếu | Model Deployment | [ ] | [ ] |
+|-----------|-----------|----------------------|----------------------|
+| Hoàng Thanh An | Data Collection and Preprocessing | Dataset documentation, data quality checks, cleaning rules (`preprocess.py`) | Reviewed and tested the cleaning script; checked the cleaning rules against the report |
+| Đặng Gia Hân | Data Analysis | Statistical analysis, figures and tables for RQ1 and RQ2 (`rq1_analysis.py`, `rq2_analysis.py`) | Uploaded the original dataset to the team repository. Reviewed the RQ1 and RQ2 analysis and checked the results |
+| Nguyễn Thị Diệp Chi | Data Modelling | Model training, comparison and explanation for RQ3 (`rq3_models.py`) | Reviewed the three models and checked the evaluation results |
+| Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and `run_all.py` | Prepared the first version of the project code, including the pilot, app and tests |
 
-[Contribution issues, if any, including members not contributing to GitHub.]
+# 9. Individual Reflections
 
----
-
-# 9. References
+# 10. References
 <!-- max 1 page -->
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, *30*, 4765–4774.
----
+
 
 # 11. Appendix {.page-break}
 
