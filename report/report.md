@@ -283,20 +283,20 @@ Table 3: Model performance on the test set (threshold 0.20)
 | Random forest | 0.863 | 0.403 | 0.0490 | 0.375 | **0.549** | 0.446 |
 | **Gradient boosting** | **0.865** | **0.409** | **0.0488** | 0.387 | 0.541 | **0.451** |
 
-![Figure 6: ROC and precision-recall curves on the test set](figures/rq3_roc_pr_curves.png){width=80%}
+![Figure 6: ROC and precision-recall curves on the test set](figures/rq3_roc_pr_curves.png)
 
 Figure 7 compares predicted probabilities with real delinquency rates. All
 three models stay close to the diagonal, so their probabilities are realistic.
 In the highest-risk group, gradient boosting predicts about 37% and the real
 rate is also about 37%.
 
-![Figure 7: Calibration of the three models on the test set](figures/rq3_calibration.png){width=50%}
+![Figure 7: Calibration of the three models on the test set](figures/rq3_calibration.png)
 
 Figure 8 shows that credit utilization is by far the most important feature
 (0.73), followed by times 30–59 days late (0.31), age (0.24) and times 90+
 days late (0.20). Dependents and missing income matter very little.
 
-![Figure 8: SHAP feature importance of the gradient boosting model](figures/rq3_shap_importance.png){width=60%}
+![Figure 8: SHAP feature importance of the gradient boosting model](figures/rq3_shap_importance.png)
 
 *Code: `scripts/rq3_models.py`*
 
@@ -396,14 +396,10 @@ Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competi
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, *30*, 4765–4774.
 ---
 
-# 11. Appendix
-<!-- optional | max 1 page -->
+# 11. Appendix {.page-break}
 
-![Figure A1: Calibration of the three models](figures/rq3_calibration.png){width=70%}
+![Figure A1: SHAP values for 2,000 test borrowers (right = higher risk)](figures/rq3_shap_beeswarm.png)
 
-![Figure A2: SHAP feature importance](figures/rq3_shap_importance.png){width=70%}
-
-[Cross-validation results from `tables/rq3_cv_results.csv`.]
 
 ---
 
