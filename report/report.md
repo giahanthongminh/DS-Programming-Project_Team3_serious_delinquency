@@ -101,36 +101,48 @@ used in a command-line pilot that scores new borrowers.
 <!-- Writer: An | ~1 page -->
 
 ## 2.1 Data Collection
-
-[Downloaded from Kaggle, stored as `data/raw/GiveMeSomeCredit.zip`,
-unzipped automatically by the script.]
-
+The data was downloaded from Kaggle and is stored unchanged in the repository
+as `data/raw/GiveMeSomeCredit.zip`. The preprocessing script unzips it
+automatically, so no manual step is needed. We drop the row number column and
+give the variables shorter names, for example `credit_utilization` instead of
+`RevolvingUtilizationOfUnsecuredLines`.
 ## 2.2 Data Quality Assessment
+We checked the 150,000 raw records for missing values, duplicates and
+impossible values. Figure 1 shows that missing monthly income is by far the
+largest problem, affecting almost one in five borrowers. The other problems
+each affect less than 3% of the records.
 
-[Missing `MonthlyIncome` (~20%) and `NumberOfDependents` (~2.6%);
-special codes 96/98 in the late payment columns; age = 0;
-extreme `RevolvingUtilizationOfUnsecuredLines` values; class imbalance.]
-
-![Figure 1: Data quality problems in the training data](figures/data_quality_problems.png){width=75%}
+![Figure 1: Data quality problems in the training data](figures/data_quality_problems.png){width=65%}
 
 ## 2.3 Data Cleaning and Preprocessing
+Table 2 shows how each problem was handled. We removed only records that were
+clearly wrong or repeated. Other invalid values were marked as missing, so
+that the rest of the borrower's information could still be used.
 
-[Steps: drop row number column and rename columns; remove duplicates;
-remove age < 18; codes 96/98 → missing; utilization > 10 → missing;
-add `income_missing` flag. Missing values are imputed later inside the
-model pipeline to avoid data leakage.
-Result: 149,390 borrowers.]
+Table 2: Data quality problems and how they were handled
 
-```python
-[Short code snippet of the key cleaning step]
-```
+| Problem | Rows | Treatment |
+|----------------------|---------|------------------------------------|
+| Duplicate rows | 609 | Removed |
+| Age below 18 (age = 0) | 1 | Removed |
+| Codes 96/98 in the late payment columns | 269 | Set to missing, because they are special codes and not real counts |
+| Credit utilization above 10 | 241 | Set to missing, because the value should normally be between 0 and 1 |
+| Missing monthly income | 29,731 | Kept, and marked with a new `income_missing` column |
+| Missing dependents | 3,924 | Kept as missing |
 
-*Code: `scripts/preprocess.py` → output `data/processed/cs_training_clean.csv`*
+Missing values are not filled in at this stage. For RQ3, they are filled with
+the training median inside the model pipeline, so that no information from the
+test data leaks into the models. Very large debt ratios were left unchanged,
+because we could not tell whether they were errors.
 
-![Figure 2: Class balance of the target variable](figures/class_balance.png){width=55%}
+The cleaned dataset contains **149,390 borrowers**, 610 fewer than the raw
+data. Figure 2 shows that the classes are very imbalanced: only 6.7% of
+borrowers are seriously delinquent. This affects how the models are evaluated
+in Section 5.
 
----
---- 
+![Figure 2: Class balance after cleaning](figures/class_balance.png){width=42%}
+
+*Code: `scripts/preprocess.py`*
 
 # 3. RQ1: Payment History and Serious Delinquency
 
