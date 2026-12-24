@@ -170,8 +170,6 @@ python scripts/rq2_analysis.py
 
 Figure 3. [Two-year delinquency rates](tables/rq1_rates.csv) by delay frequency on a common scale.
 
-\newpage
-
 Figure 3 shows that the delinquency rate rose in all three delay durations. Borrowers with one 90+ day delay had a higher observed rate (33.7%) than those with two 30–59 day delays (26.5%). Within the 90+ day band, the rate reached 61.7% for three or more delays.
 
 Table 1. [Overall tests](tables/rq1_chi_square.csv) and [adjusted odds ratios](tables/rq1_odds_ratios.csv) per additional delay.
@@ -383,7 +381,7 @@ produced an output that the next stages used.
 | 2. Data Collection | Downloaded the Kaggle dataset and documented its source and variables | [Dataset](../data/raw/GiveMeSomeCredit.zip), [README](../data/README.md) |
 | 3. Data Preprocessing | Removed duplicates and invalid records, and marked invalid values as missing | Cleaned data (149,390 borrowers) |
 | 4. Data Analysis | Used statistical tests and logistic regression for RQ1 and RQ2 | Figures and tables for RQ1 and RQ2 |
-| 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` (created by [RQ3 Script](../scripts/rq3_models.py) |
+| 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` (created by [RQ3 Script](../scripts/rq3_models.py)) |
 | 6. Model Deployment | Built a command-line pilot and a Streamlit app that use the saved model | [pilot](../scripts/predict.py), [Streamlit app](../app/app.py) |
 
 The stages are closely connected. The research questions determined which
@@ -395,19 +393,16 @@ of 0.50. The features highlighted in stage 4, such as late payments and credit
 utilization, were also important in the final model. Finally, the pilot and the
 app load the same saved model, so they give the same predictions.
 
-The whole process is reproducible. [run_all Script](../scripts/run_all.py) runs stages 3 to 5 and the
+The whole process is reproducible. [run_all Script](../run_all.py) runs stages 3 to 5 and the
 pilot in order, and `generate_report.py` also creates this report.
 
 # 8. Team Information and Contribution Statement
-
-**Team Leader:** Đặng Gia Hân
-
 | Team Member | Role | Responsibilities | Contributions |
 |-----------|-----------|----------------------|----------------------|
 | Hoàng Thanh An | Data Collection and Preprocessing | Dataset documentation, data quality checks, [cleaning rules](../scripts/preprocess.py) | Reviewed and tested the cleaning script; checked the cleaning rules against the report |
 | Đặng Gia Hân | Data Analysis | Statistical analysis, figures and tables for [RQ1](../scripts/rq1_analysis.py) and [RQ2](../scripts/rq2_analysis.py) | Uploaded the original dataset to the team repository. Reviewed the RQ1 and RQ2 analysis and checked the results |
 | Nguyễn Thị Diệp Chi | Data Modelling | Model training, comparison and explanation for [RQ3](../scripts/rq3_models.py) | Reviewed the three models and checked the evaluation results |
-| Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and [Orchestration](../scripts/run_all.py) | Prepared the first version of the project code, including the pilot, app and tests |
+| Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and [Orchestration](../run_all.py) | Prepared the first version of the project code, including the pilot, app and tests |
 
 # 9. Individual Reflections
 
