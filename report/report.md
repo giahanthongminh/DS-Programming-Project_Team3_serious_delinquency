@@ -4,8 +4,7 @@
 **Team:** Team 3-1  
 **Team Leader:** Đặng Gia Hân 
 **Team Members:** Đặng Gia Hân, Hoàng Thanh An, Nguyễn Thị Diệp Chi, Nguyễn Duy Hiếu
-**GitHub Repository:** [Insert GitHub URL]  
-**Reproduce this report:** `python generate_report.py`
+**GitHub Repository:** [https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency]  
 
 <!-- MAIN REPORT: Sections 1–7, minimum 5 pages, maximum 10 pages, including all figures and tables -->
 
@@ -98,8 +97,6 @@ used in a command-line pilot that scores new borrowers.
 ---
 
 # 2. Data Collection and Preprocessing
-<!-- Writer: An | ~1 page -->
-
 ## 2.1 Data Collection
 The data was downloaded from Kaggle and is stored unchanged in the repository
 as `data/raw/GiveMeSomeCredit.zip`. The preprocessing script unzips it
@@ -156,16 +153,6 @@ A single long delay may signal as much risk as several shorter delays. To help l
 **Regression.** We modelled the binary outcome using logistic regression with all three original counts. Each odds ratio (OR) compares borrowers one delay apart in one delay-duration category, holding the other two counts fixed.
 
 ## 3.3 Analysis
-
-Run these commands from the repository root to reproduce [RQ1](../scripts/rq1_analysis.py) and [RQ2](../scripts/rq2_analysis.py).
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/preprocess.py
-python scripts/rq1_analysis.py
-python scripts/rq2_analysis.py
-```
-
 ![](figures/rq1_rate_by_late_payments.png){width=100%}
 
 Figure 3. [Two-year delinquency rates](tables/rq1_rates.csv) by delay frequency on a common scale.
@@ -407,7 +394,6 @@ pilot in order, and `generate_report.py` also creates this report.
 # 9. Individual Reflections
 
 # 10. References
-<!-- max 1 page -->
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
 
