@@ -45,7 +45,7 @@ The target variable, `SeriousDlqin2yrs`, equals 1 if the borrower became
 90+ days past due within the next two years. This happened to
 **10,026 borrowers (6.68%)**.
 
-Table 1: Variables in `cs-training.csv`
+Table 1: Variables in [CS Training Table](tables/cs_training.csv)
 
 | Variable | Description | Type |
 |---|---|---|
@@ -115,7 +115,7 @@ each affect less than 3% of the records.
 ![Figure 1: Data quality problems in the training data](figures/data_quality_problems.png){width=65%}
 
 ## 2.3 Data Cleaning and Preprocessing
-Table 2 shows how each problem was handled. We removed only records that were
+The [Preprocess Script](../scripts/preprocess.py) handled cleaning and preprocessing steps. Table 2 shows how each problem was handled. We removed only records that were
 clearly wrong or repeated. Other invalid values were marked as missing, so
 that the rest of the borrower's information could still be used.
 
@@ -140,10 +140,7 @@ data. Figure 2 shows that the classes are very imbalanced: only 6.7% of
 borrowers are seriously delinquent. This affects how the models are evaluated
 in Section 5.
 
-![Figure 2: Class balance after cleaning](figures/class_balance.png){width=42%}
-
-*Code: `scripts/preprocess.py`*
-
+![Figure 2: Class balance after cleaning](figures/class_balance.png)
 # 3. RQ1: Payment History and Serious Delinquency
 
 ## 3.1 Introduction
@@ -249,8 +246,6 @@ The regression also used a smaller sample than the rank tests. Borrowers with mi
 ---
 
 # 5. RQ3: Predicting Serious Delinquency
-<!-- Writers: Chi (5.1–5.4), Hiếu (5.5) | ~2.5 pages -->
-
 ## 5.1 Introduction
 
 RQ1 and RQ2 studied borrower characteristics mostly one at a time. A lender
@@ -265,7 +260,7 @@ We compare three models: **logistic regression**, a simple baseline that is
 easy to explain; **random forest**, which averages 200 independent decision
 trees; and **gradient boosting**, which builds trees one after another, each
 correcting the errors of the previous ones. The two tree models can capture
-non-linear effects and interactions. 
+non-linear effects and interactions. [RQ3 Script](../scripts/rq3_models.py) trains and compares three models that predict serious delinquency, then saves the best one.
 
 The data is split into 80% training and 20% test data, keeping the same
 delinquency rate in both. We select the model with the highest ROC-AUC in
@@ -309,9 +304,6 @@ Figure 8 shows that credit utilization is by far the most important feature
 days late (0.20). Dependents and missing income matter very little.
 
 ![Figure 8: SHAP feature importance of the gradient boosting model](figures/rq3_shap_importance.png)
-
-*Code: `scripts/rq3_models.py`*
-
 ## 5.4 Discussion
 
 Gradient boosting performs best overall and is used in the pilot. However, it
@@ -332,7 +324,7 @@ dataset with an unknown time period. SHAP explains what the model uses, not
 what causes delinquency.
 
 ## 5.5 Pilot
-The pilot, `scripts/predict.py`, is a command-line program that uses the saved
+The [pilot](../scripts/predict.py) is a command-line program that uses the saved
 model to score one borrower or a whole CSV file. It returns the probability of
 serious delinquency, a risk grade (Low under 5%, Medium, High from 20%) and a
 suggested decision. For a single borrower, it also gives the three main reasons.
@@ -344,18 +336,6 @@ Kaggle test file, the pilot grades 69.7% as Low, 21.0% as Medium and 9.3% as
 High risk.
 
 # 6. Conclusion
-<!-- Writer: Chi | ~1 page -->
-
-## 6.1 Key Findings
-
-[One answer each for RQ1, RQ2 and RQ3.]
-
-## 6.2 Limitations
-
-[Dataset, analysis, modelling and pilot limitations.]
-
-# 6. Conclusion
-
 ## 6.1 Key Findings
 
 - **RQ1:** Past late payments are strongly associated with serious
@@ -385,7 +365,6 @@ signs, and they are also among the most important features in the final model.
   support a loan officer's decision, not replace it.
 
 ## 6.3 Future Improvements
-
 - Test the model on newer data from a known lender.
 - Choose the threshold from the real costs of missed delinquent borrowers and
   false alarms, instead of F1.
@@ -401,11 +380,11 @@ produced an output that the next stages used.
 | Stage | What we did | Output |
 |----------------|--------------------------------|---------------------|
 | 1. Identifying Problems and Understanding Business | Defined serious delinquency as the problem and set three research questions | RQ1, RQ2, RQ3 |
-| 2. Data Collection | Downloaded the Kaggle dataset and documented its source and variables | `data/raw/`, `data/README.md` |
+| 2. Data Collection | Downloaded the Kaggle dataset and documented its source and variables | [Dataset](../data/raw/GiveMeSomeCredit.zip), [README](../data/README.md) |
 | 3. Data Preprocessing | Removed duplicates and invalid records, and marked invalid values as missing | Cleaned data (149,390 borrowers) |
 | 4. Data Analysis | Used statistical tests and logistic regression for RQ1 and RQ2 | Figures and tables for RQ1 and RQ2 |
 | 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` |
-| 6. Model Deployment | Built a command-line pilot and a Streamlit app that use the saved model | `scripts/predict.py`, `app/app.py` |
+| 6. Model Deployment | Built a command-line pilot and a Streamlit app that use the saved model | [pilot](../scripts/predict.py), [Streamlit app](../app/app.py) |
 
 The stages are closely connected. The research questions determined which
 variables and methods we used. The quality checks in stage 3 showed that many
@@ -416,7 +395,7 @@ of 0.50. The features highlighted in stage 4, such as late payments and credit
 utilization, were also important in the final model. Finally, the pilot and the
 app load the same saved model, so they give the same predictions.
 
-The whole process is reproducible. `run_all.py` runs stages 3 to 5 and the
+The whole process is reproducible. [run_all Script](../scripts/run_all.py) runs stages 3 to 5 and the
 pilot in order, and `generate_report.py` also creates this report.
 
 # 8. Team Information and Contribution Statement
@@ -425,10 +404,10 @@ pilot in order, and `generate_report.py` also creates this report.
 
 | Team Member | Role | Responsibilities | Contributions |
 |-----------|-----------|----------------------|----------------------|
-| Hoàng Thanh An | Data Collection and Preprocessing | Dataset documentation, data quality checks, cleaning rules (`preprocess.py`) | Reviewed and tested the cleaning script; checked the cleaning rules against the report |
-| Đặng Gia Hân | Data Analysis | Statistical analysis, figures and tables for RQ1 and RQ2 (`rq1_analysis.py`, `rq2_analysis.py`) | Uploaded the original dataset to the team repository. Reviewed the RQ1 and RQ2 analysis and checked the results |
-| Nguyễn Thị Diệp Chi | Data Modelling | Model training, comparison and explanation for RQ3 (`rq3_models.py`) | Reviewed the three models and checked the evaluation results |
-| Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and `run_all.py` | Prepared the first version of the project code, including the pilot, app and tests |
+| Hoàng Thanh An | Data Collection and Preprocessing | Dataset documentation, data quality checks, [cleaning rules](../scripts/preprocess.py) | Reviewed and tested the cleaning script; checked the cleaning rules against the report |
+| Đặng Gia Hân | Data Analysis | Statistical analysis, figures and tables for [RQ1](../scripts/rq1_analysis.py) and [RQ2](../scripts/rq2_analysis.py) | Uploaded the original dataset to the team repository. Reviewed the RQ1 and RQ2 analysis and checked the results |
+| Nguyễn Thị Diệp Chi | Data Modelling | Model training, comparison and explanation for [RQ3](../scripts/rq3_models.py) | Reviewed the three models and checked the evaluation results |
+| Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and [Orchestration](../scripts/run_all.py) | Prepared the first version of the project code, including the pilot, app and tests |
 
 # 9. Individual Reflections
 
