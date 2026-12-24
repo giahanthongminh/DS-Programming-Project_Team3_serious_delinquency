@@ -2,7 +2,7 @@
 
 **Course:** DATA2010 – Data Science Programming  
 **Team:** Team 3-1  
-**Team Leader:** [Name]  
+**Team Leader:** Đặng Gia Hân 
 **Team Members:** Đặng Gia Hân, Hoàng Thanh An, Nguyễn Thị Diệp Chi, Nguyễn Duy Hiếu
 **GitHub Repository:** [Insert GitHub URL]  
 **Reproduce this report:** `python generate_report.py`
@@ -257,7 +257,7 @@ RQ1 and RQ2 studied borrower characteristics mostly one at a time. A lender
 needs a single number for each applicant: the probability of serious
 delinquency. RQ3 asks how accurately machine learning models can estimate it,
 and which model performs best. We use the ten borrower characteristics in
-Table 1 and the `income_missing` flag from Section 2.
+Table 1 and the `income_missing` flag from Section 2. 
 
 ## 5.2 Approach
 
@@ -265,7 +265,7 @@ We compare three models: **logistic regression**, a simple baseline that is
 easy to explain; **random forest**, which averages 200 independent decision
 trees; and **gradient boosting**, which builds trees one after another, each
 correcting the errors of the previous ones. The two tree models can capture
-non-linear effects and interactions.
+non-linear effects and interactions. 
 
 The data is split into 80% training and 20% test data, keeping the same
 delinquency rate in both. We select the model with the highest ROC-AUC in
@@ -354,33 +354,74 @@ High risk.
 
 [Dataset, analysis, modelling and pilot limitations.]
 
+# 6. Conclusion
+
+## 6.1 Key Findings
+
+- **RQ1:** Past late payments are strongly associated with serious
+  delinquency. Only 4.6% of borrowers who had never been 90+ days late became
+  seriously delinquent, compared with 61.7% of those who had been 90+ days
+  late three or more times.
+- **RQ2:** Credit utilization has the strongest association among the
+  financial and demographic characteristics (odds ratio 2.65 per standard
+  deviation). Older borrowers have lower risk: the rate falls from 10.6% in
+  the youngest fifth of borrowers to 2.4% in the oldest fifth.
+- **RQ3:** Gradient boosting performed best, with a test ROC-AUC of 0.865,
+  but only slightly better than random forest (0.863). At the 0.20 threshold,
+  it finds 54.1% of delinquent borrowers, and 38.7% of the borrowers it flags
+  are truly delinquent.
+
+Overall, repayment history and credit utilization are the clearest warning
+signs, and they are also among the most important features in the final model.
+
+## 6.2 Limitations
+
+- The lender, country and time period of the data are unknown, so the results
+  may not apply to other borrowers.
+- The analysis shows associations, not causes.
+- The logistic regression in RQ2 used only the 119,996 borrowers with complete
+  data, out of 149,390.
+- The final model misses 45.9% of delinquent borrowers, so the pilot can only
+  support a loan officer's decision, not replace it.
+
 ## 6.3 Future Improvements
 
-[Realistic extensions.]
-
----
+- Test the model on newer data from a known lender.
+- Choose the threshold from the real costs of missed delinquent borrowers and
+  false alarms, instead of F1.
+- Check whether the model treats age groups fairly, because age is one of its
+  most important features.
+- Add information about the loan, such as its amount, purpose and interest rate.
 
 # 7. Data Science Life Cycle Reflection
-<!-- Writer: Hiếu | ~1 page -->
 
-| Stage | What we did | Files |
-|---|---|---|
-| 1. Problem Understanding | [ ] | `README.md` |
-| 2. Data Collection | [ ] | `data/README.md` |
-| 3. Data Preprocessing | [ ] | `scripts/preprocess.py` |
-| 4. Data Analysis | [ ] | `scripts/rq1_analysis.py`, `scripts/rq2_analysis.py` |
-| 5. Data Modelling | [ ] | `scripts/rq3_models.py` |
-| 6. Model Deployment | [ ] | `scripts/predict.py`, `app/app.py` |
+The project followed the six stages of the Data Science Life Cycle. Each stage
+produced an output that the next stages used.
 
-[Explain how the output of each stage supported the next stage.]
+| Stage | What we did | Output |
+|----------------|--------------------------------|---------------------|
+| 1. Identifying Problems and Understanding Business | Defined serious delinquency as the problem and set three research questions | RQ1, RQ2, RQ3 |
+| 2. Data Collection | Downloaded the Kaggle dataset and documented its source and variables | `data/raw/`, `data/README.md` |
+| 3. Data Preprocessing | Removed duplicates and invalid records, and marked invalid values as missing | Cleaned data (149,390 borrowers) |
+| 4. Data Analysis | Used statistical tests and logistic regression for RQ1 and RQ2 | Figures and tables for RQ1 and RQ2 |
+| 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` |
+| 6. Model Deployment | Built a command-line pilot and a Streamlit app that use the saved model | `scripts/predict.py`, `app/app.py` |
 
-<!-- END OF MAIN REPORT -->
+The stages are closely connected. The research questions determined which
+variables and methods we used. The quality checks in stage 3 showed that many
+incomes were missing, so we added the `income_missing` feature, which the
+models use in stage 5. The class imbalance found in the data is the reason we
+did not evaluate the models with accuracy and chose a threshold of 0.20 instead
+of 0.50. The features highlighted in stage 4, such as late payments and credit
+utilization, were also important in the final model. Finally, the pilot and the
+app load the same saved model, so they give the same predictions.
 
----
+The whole process is reproducible. `run_all.py` runs stages 3 to 5 and the
+pilot in order, and `generate_report.py` also creates this report.
 
 # 8. Team Information and Contribution Statement
 
-**Team Leader:** [Name]
+**Team Leader:** Đặng Gia Hân
 
 | Team Member | Role | Responsibilities | Contributions |
 |-----------|-----------|----------------------|----------------------|
