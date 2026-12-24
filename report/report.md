@@ -45,7 +45,7 @@ The target variable, `SeriousDlqin2yrs`, equals 1 if the borrower became
 90+ days past due within the next two years. This happened to
 **10,026 borrowers (6.68%)**.
 
-Table 1: Variables in [CS Training Table](tables/cs_training.csv)
+Table 1: Variables in `cs-training.csv`
 
 | Variable | Description | Type |
 |---|---|---|
@@ -383,7 +383,7 @@ produced an output that the next stages used.
 | 2. Data Collection | Downloaded the Kaggle dataset and documented its source and variables | [Dataset](../data/raw/GiveMeSomeCredit.zip), [README](../data/README.md) |
 | 3. Data Preprocessing | Removed duplicates and invalid records, and marked invalid values as missing | Cleaned data (149,390 borrowers) |
 | 4. Data Analysis | Used statistical tests and logistic regression for RQ1 and RQ2 | Figures and tables for RQ1 and RQ2 |
-| 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` |
+| 5. Data Modelling | Compared three models, chose a threshold and explained the final model with SHAP | `models/credit_model.joblib` (created by [RQ3 Script](../scripts/rq3_models.py) |
 | 6. Model Deployment | Built a command-line pilot and a Streamlit app that use the saved model | [pilot](../scripts/predict.py), [Streamlit app](../app/app.py) |
 
 The stages are closely connected. The research questions determined which
