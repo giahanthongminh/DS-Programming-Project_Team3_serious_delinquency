@@ -102,3 +102,16 @@ def test_example_buttons_fill_the_form():
     assert not at.exception
     assert at.number_input(key="age").value == 62
     assert "Standard process" in decision_text(at)
+
+
+def test_csv_with_text_value_shows_error():
+    at = start_app()
+    csv_text = (
+        "credit_utilization,age,late_30_59_days,late_60_89_days,late_90_days,"
+        "debt_ratio,monthly_income,open_credit_lines,real_estate_loans,dependents\n"
+        "0.5,abc,0,0,0,0.3,5000,5,1,0\n"
+    )
+    at.file_uploader(key="csv_file").upload("bad.csv", csv_text.encode())
+    at.run()
+    assert not at.exception
+    assert at.error

@@ -100,6 +100,25 @@ def check_borrower(borrower):
     return problems
 
 
+def check_csv_values(df, columns):
+    """Check the values in a CSV. Raises ValueError with a clear message if one is wrong."""
+    if len(df) == 0:
+        raise ValueError("The CSV has no borrowers in it.")
+
+    for col in columns:
+        # Text turns into NaN here. Empty cells are allowed (the model fills them in).
+        numbers = pd.to_numeric(df[col], errors="coerce")
+        is_text = numbers.isna() & df[col].notna()
+        if is_text.any() or np.isinf(numbers).any():
+            raise ValueError(f"The column {col} must contain only normal numbers "
+                             "(for example 5000, not 5,000).")
+        if (numbers < 0).any():
+            raise ValueError(f"The column {col} cannot have negative values.")
+
+    if ((df["age"] < 18) | (df["age"] > 110)).any():
+        raise ValueError("Age must be between 18 and 110 for every borrower.")
+
+
 def prepare_csv(df, features):
     """Get a CSV of borrowers ready for the model.
 
@@ -114,6 +133,7 @@ def prepare_csv(df, features):
     missing_columns = [col for col in needed if col not in df.columns]
     if missing_columns:
         raise ValueError("The CSV is missing these columns: " + ", ".join(missing_columns))
+    check_csv_values(df, needed)
 
     df = df.copy()
     for col in LATE_COLUMNS:
@@ -218,9 +238,8 @@ def predict_one(args, saved):
 
 def predict_csv(args, saved):
     """Predict for every borrower in a CSV file and save the results."""
-    df = pd.read_csv(args.csv)
     try:
-        df = prepare_csv(df, saved["features"])
+        df = prepare_csv(pd.read_csv(args.csv), saved["features"])
     except ValueError as error:
         print(error)
         sys.exit(1)

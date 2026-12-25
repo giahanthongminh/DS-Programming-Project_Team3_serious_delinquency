@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import predict  # noqa: E402
@@ -94,3 +95,19 @@ def test_kaggle_column_names_work():
     assert df["income_missing"].iloc[0] == 1
     result = predict.predict(df, saved)
     assert 0 <= result["probability"].iloc[0] <= 1
+
+
+def test_csv_with_bad_values_is_rejected():
+    features = list(good_borrower())
+    for col, bad_value in [("age", 12), ("age", "abc"), ("monthly_income", "5,000"),
+                           ("monthly_income", -100), ("debt_ratio", np.inf)]:
+        borrower = good_borrower()
+        borrower[col] = bad_value
+        with pytest.raises(ValueError):
+            predict.prepare_csv(pd.DataFrame([borrower]), features)
+
+
+def test_csv_without_borrowers_is_rejected():
+    features = list(good_borrower())
+    with pytest.raises(ValueError):
+        predict.prepare_csv(pd.DataFrame(columns=features), features)
