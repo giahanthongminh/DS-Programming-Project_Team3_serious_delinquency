@@ -6,8 +6,7 @@
 
 **Team Members:** Đặng Gia Hân (Team Leader), Hoàng Thanh An, Nguyễn Thị Diệp Chi, Nguyễn Duy Hiếu
 
-**GitHub Repository:** https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency
-
+**GitHub Repository:** [HERE](https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency)
 </div>
 
 # 1. Introduction
@@ -128,12 +127,9 @@ A single long delay may signal as much risk as several shorter delays. To help l
 **Regression.** We modelled the binary outcome using logistic regression with all three original counts. Each odds ratio (OR) compares borrowers one delay apart in one delay-duration category, holding the other two counts fixed.
 
 ## 3.3 Analysis
-<div style="width: 100%; text-align: center; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid;">
-  <img src="figures/rq1_rate_by_late_payments.png" alt="Two-year delinquency rates by delay frequency" style="width: 100%; height: auto;" />
-  <div style="font-size: 0.85em; margin-top: 4px;">
-    <strong>Figure 3:</strong> Two-year delinquency rates by delay frequency on a common scale.
-  </div>
-</div>
+![**Figure 3**: Two-year delinquency rates by delay frequency on a common scale.](figures/rq1_rate_by_late_payments.png){width=100%}
+
+<div style="float: right; width: 55%; margin-left: 16px; margin-bottom: 10px; font-size: 0.85em; line-height: 1.3;">
 
 <div style="break-inside: avoid; page-break-inside: avoid;">
 <p style="margin-top: 0; margin-bottom: 3px;"><strong>Table 3.</strong> Overall Tests and Adjusted Odds Ratios</p>
@@ -193,7 +189,7 @@ The [RQ2 script](https://github.com/giahanthongminh/DS-Programming-Project_Team3
 
 ![](figures/rq2_rate_by_group.png){width=100%}
 
-<p align="center"><strong>Figure 4.</strong> <a href="tables/rq2_rates.csv">Delinquency rates</a> by quintile (blue) or count (green).</p>
+<p align="center"><strong>Figure 4.</strong> <a href="https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency/blob/main/report/tables/rq2_rates.csv">Delinquency rates</a> by quintile (blue) or count (green).</p>
 
 The largest difference between adjacent quintiles was in credit utilization. The delinquency rate rose from 6.95% in Q4 to 20.00% in Q5, which is nearly three times the overall rate.
 
@@ -201,7 +197,7 @@ Rates fell steadily from the lowest to highest quintiles of age (10.58% to 2.43%
 
 ![](figures/rq2_odds_ratios.png){width=100%}
 
-<p align="center"><strong>Figure 5.</strong> <a href="tables/rq2_mann_whitney.csv">Rank-biserial correlations</a> and <a href="tables/rq2_odds_ratios.csv">adjusted ORs</a> per SD. The dashed line marks equal odds on the logarithmic scale.</p>
+<p align="center"><strong>Figure 5.</strong> <a href="https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency/blob/main/report/tables/rq2_mann_whitney.csv">Rank-biserial correlations</a> and <a href="https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency/blob/main/report/tables/rq2_odds_ratios.csv">adjusted ORs</a> per SD. The dashed line marks equal odds on the logarithmic scale.</p>
 
 All seven rank tests yielded Holm-adjusted $p < 0.001$, but their effect sizes varied. Credit utilization had the largest absolute rank-biserial correlation ($r=0.558$), followed by age ($r=-0.271$). Median utilization was 83.6% among borrowers who became seriously delinquent and 13.3% among those who did not.
 
@@ -358,7 +354,6 @@ pilot in order, and [this code](https://github.com/giahanthongminh/DS-Programmin
 | Nguyễn Duy Hiếu | Model Deployment | Prediction pilot, Streamlit app, tests and [Orchestration](https://github.com/giahanthongminh/DS-Programming-Project_Team3_serious_delinquency/blob/main/run_all.py) | Prepared the first version of the project code, including the pilot, app and tests |
 
 # 9. Individual Reflections
-
 ## Đặng Gia Hân – V202502987
 
 My primary responsibility in this project was conducting statistical analysis, creating visualizations, and writing the report sections for RQ1 and RQ2.
