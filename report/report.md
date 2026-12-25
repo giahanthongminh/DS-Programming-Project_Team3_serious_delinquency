@@ -386,6 +386,10 @@ Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competi
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, *30*, 4765–4774.
 
+Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
+
+**Use of AI tools.** We used Claude (Anthropic, 2026) to help with Markdown formatting and report layout, to write the script that exports the report to PDF.
+
 # 11. Appendix 
 
 ![Figure A1: SHAP values for 2,000 test borrowers (right = higher risk)](figures/rq3_shap_beeswarm.png)
