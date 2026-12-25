@@ -380,6 +380,16 @@ Compiling the report was challenging because figures, tables and links that work
 
 If I continued this project, I would like to choose the threshold using real lending costs, because missing a delinquent borrower and wrongly flagging a reliable one do not have the same consequences.
 
+## Nguyễn Duy Hiếu
+
+I was responsible for model deployment: the prediction pilot, the Streamlit app, 15 automated tests, and run_all.py, which runs the whole project from the raw data with one command.
+
+The most important thing I learned is that a saved model is only useful if new data reaches it in the same form as the training data. New data can have the same problems as the Kaggle data, such as missing incomes and the codes 96 and 98 in the late-payment columns, so the pilot cleans it before predicting. We save the model, its features and the 0.20 threshold in one file, so the pilot and the app use exactly the model evaluated in this report.
+
+My biggest challenge was making the results repeatable. I ran a fresh copy of the project on another computer and the pilot gave the same predictions, but the random forest's recall went from 0.549 to 0.548. I had fixed the package versions and random seeds, so I did not expect any change at all. Now I test on a clean copy in a virtual environment instead of relying on my usual setup.
+
+If I have a chance to continue this project, I would like to turn it into something useful for real banks in Vietnam. This project helped me discover that I enjoy building models and choosing the right one for each task, and I would love to do this with real data sets on real problems.
+
 # 10. References
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
