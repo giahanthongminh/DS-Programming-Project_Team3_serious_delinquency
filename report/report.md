@@ -380,7 +380,7 @@ Compiling the report was challenging because figures, tables and links that work
 
 If I continued this project, I would like to choose the threshold using real lending costs, because missing a delinquent borrower and wrongly flagging a reliable one do not have the same consequences.
 
-## Nguyễn Duy Hiếu
+## Nguyễn Duy Hiếu – V202502909
 
 I was responsible for model deployment: the prediction pilot, the Streamlit app, 15 automated tests, and run_all.py, which runs the whole project from the raw data with one command.
 
