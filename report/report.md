@@ -2,7 +2,7 @@
 
 <div align="left">
 
-**Course:** DATA2010 – Data Science Programming &nbsp;&nbsp;&nbsp;&nbsp; **Team:** 3-1
+**Course:** DATA2010 – Data Science Programming &nbsp;&nbsp;&nbsp;&nbsp; **Group:** 5
 
 **Team Members:** Đặng Gia Hân (Team Leader), Hoàng Thanh An, Nguyễn Thị Diệp Chi, Nguyễn Duy Hiếu
 
