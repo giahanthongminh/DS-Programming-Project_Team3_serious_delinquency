@@ -382,7 +382,7 @@ If I continued this project, I would like to choose the threshold using real len
 
 ## Nguyễn Duy Hiếu – V202502909
 
-I was responsible for model deployment: the prediction pilot, the Streamlit app, 15 automated tests, and run_all.py, which runs the whole project from the raw data with one command.
+I was responsible for model deployment: the prediction pilot, the Streamlit app, 18 automated tests, and run_all.py, which runs the whole project from the raw data with one command.
 
 The most important thing I learned is that a saved model is only useful if new data reaches it in the same form as the training data. New data can have the same problems as the Kaggle data, such as missing incomes and the codes 96 and 98 in the late-payment columns, so the pilot cleans it before predicting. We save the model, its features and the 0.20 threshold in one file, so the pilot and the app use exactly the model evaluated in this report.
 
