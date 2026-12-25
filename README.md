@@ -79,6 +79,8 @@ Many borrowers: `python scripts/predict.py --csv yourfile.csv --output results.c
 The CSV can use our short column names or the original Kaggle column names.
 
 ## Streamlit app (bonus)
+Live app: https://dsp-final-project-team3.streamlit.app/ (if it is asleep, click the button to wake it up and wait a moment)
+
 After running `python run_all.py` (or at least `scripts/rq3_models.py`), start the app with:
 ```bash
 streamlit run app/app.py
