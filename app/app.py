@@ -404,8 +404,8 @@ def show_about_tab(saved):
 
     st.subheader("Limits of this pilot", icon=":material/report:")
     st.markdown(
-        "- The data is from about 2011 and from one US lender, so it may not fit "
-        "other countries or today's borrowers.\n"
+        "- Kaggle does not say which lender, country or years the data comes from, "
+        "so the model may not fit other lenders or today's borrowers.\n"
         "- At the 20% threshold the model catches about 54% of delinquent borrowers, "
         "and about 61% of the borrowers it flags are false alarms.\n"
         "- Age is used by the model, but in many countries age is a protected "
