@@ -390,6 +390,16 @@ My biggest challenge was making the results repeatable. I ran a fresh copy of th
 
 If I have a chance to continue this project, I would like to turn it into something useful for real banks in Vietnam. This project helped me discover that I enjoy building models and choosing the right one for each task, and I would love to do this with real data sets on real problems.
 
+## Hoàng Thanh An - V202502760
+
+I was responsible for Data Collection and Data Preprocessing - Downloaded the Dataset from Kaggle, Worked on Script which check 150,000 Raw Record, Fix the Clear Errors, and Save the Clean Dataset and Two Figures for Report.
+
+One thing I learn the most was cleaning data doesn't mean drop all the row that have issue. There are almost 20% of borrower don't have any monthly income, if we drop all of those we will lose a lot of valuable information. So we only drop 610 rows which are duplicated or obviously incorrect, set others invalid value to be missing, and keep the rest of information for each borrower.
+
+The biggest challenge was what to do when found missing values. It was easy to fill the missing values at cleaning stage, however, it will cause leaking information from test data to the models if we use all dataset. Therefore, we keep it as empty value, but add new column for income_missing then fill the missing value with training median at inside the model pipline.
+
+If I have time to continue this project, I want to dig more into 609 duplicate rows that we dropped. Since this dataset doesn't have any borrower id, it's possible that even though two rows are identical, they're not from the same person. It's possible that they are two different borrowers that happen to have the same values. So I would train the model once with these rows, and once without, then compare the results to see if dropping them was safe or not.
+
 # 10. References
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
