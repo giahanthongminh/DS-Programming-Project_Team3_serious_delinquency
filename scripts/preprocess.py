@@ -1,20 +1,8 @@
-"""
-Step 1: Data cleaning for the "Give Me Some Credit" dataset.
-
-What this script does:
-  1. Unzips the raw data (only if the CSV files are not there yet)
-  2. Loads cs-training.csv and gives the columns shorter names
-  3. Checks the data quality problems and prints a summary
-  4. Fixes the problems that are clearly errors
-  5. Saves the cleaned data to data/processed/cs_training_clean.csv
-  6. Saves two figures for the report in report/figures/
-
-Missing values are NOT filled in here. They are filled in later inside the
-model pipeline (scripts/rq3_models.py), using the training data only, so that
-the test data does not leak into the model.
-
-Run from anywhere with:  python scripts/preprocess.py
-"""
+# step 1: data cleaning for the "Give Me Some Credit" dataset
+# unzip and load the data, check and fix the problems, then save the clean data and 2 figures
+# missing values are not filled here, they are filled later in scripts/rq3_models.py
+# using only the training data, so the test data does not leak into the model
+# run from anywhere with: python scripts/preprocess.py
 
 import zipfile
 from pathlib import Path
@@ -24,9 +12,7 @@ import numpy as np
 import pandas as pd
 
 
-# ---------------------------------------------------------------------------
-# File paths (based on where this script is, so no one has to edit them)
-# ---------------------------------------------------------------------------
+# file paths based on where this script is, so no one has to edit them
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 ZIP_FILE = RAW_DIR / "GiveMeSomeCredit.zip"
@@ -35,7 +21,7 @@ PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
 CLEAN_CSV = PROCESSED_DIR / "cs_training_clean.csv"
 FIGURE_DIR = PROJECT_DIR / "report" / "figures"
 
-# Shorter column names that are easier to type in the rest of the project
+# shorter column names that are easier to type later
 NEW_COLUMN_NAMES = {
     "SeriousDlqin2yrs": "delinquent",
     "RevolvingUtilizationOfUnsecuredLines": "credit_utilization",
@@ -52,15 +38,15 @@ NEW_COLUMN_NAMES = {
 
 LATE_COLUMNS = ["late_30_59_days", "late_60_89_days", "late_90_days"]
 
-# Colours for the figures
+# colours for the figures
 BAR_COLOUR = "#257de0"
 TEXT_COLOUR = "#191919"
 GREY_TEXT = "#666666"
 GRID_COLOUR = "#e5e5e5"
 
 
+# unzip the raw data only if the training CSV is not there yet
 def unzip_data():
-    """Unzip the raw data if the training CSV does not exist yet."""
     if TRAIN_CSV.exists():
         print("Raw CSV files already unzipped.")
         return
@@ -69,20 +55,21 @@ def unzip_data():
         z.extractall(RAW_DIR)
 
 
+# load the training data and rename the columns
 def load_data():
-    """Load the training data and rename the columns."""
     df = pd.read_csv(TRAIN_CSV)
-    # The first column is just a row number from Kaggle, so we drop it
+    # drop the first column, it is just a row number from Kaggle
     df = df.drop(columns=["Unnamed: 0"])
     df = df.rename(columns=NEW_COLUMN_NAMES)
     return df
 
 
+# print the data quality problems and return their counts
 def check_data(df):
-    """Print the data quality problems and return their counts."""
     print("\n--- Data quality check ---")
     print("Rows:", len(df), " Columns:", df.shape[1])
 
+    # count each data problem
     missing_income = df["monthly_income"].isna().sum()
     missing_dependents = df["dependents"].isna().sum()
     duplicate_rows = df.duplicated().sum()
@@ -99,39 +86,40 @@ def check_data(df):
         "Credit utilization above 10": huge_utilization,
         "Age below 18": age_zero,
     }
+    # print each problem with its count and percentage
     for name, count in problems.items():
         percent = count / len(df) * 100
         print(f"{name:30s} {count:7d} rows ({percent:.2f}%)")
 
+    # print the number of delinquent borrowers
     rate = df["delinquent"].mean() * 100
     print(f"\nDelinquent borrowers: {df['delinquent'].sum()} ({rate:.2f}%)")
     return problems
 
 
+# fix the values that are clearly errors
 def clean_data(df):
-    """Fix the values that are clearly errors."""
     df = df.copy()
     start_rows = len(df)
 
-    # 1. Remove exact duplicate rows
+    # 1. remove exact duplicate rows
     df = df.drop_duplicates()
 
-    # 2. Remove borrowers younger than 18 (there is one row with age 0)
+    # 2. remove borrowers younger than 18 (there is one row with age 0)
     df = df[df["age"] >= 18]
 
-    # 3. The codes 96 and 98 are not real counts, so we mark them as missing
+    # 3. mark codes 96 and 98 as missing since they are not real counts
     for col in LATE_COLUMNS:
         df.loc[df[col].isin([96, 98]), col] = np.nan
 
-    # 4. Credit utilization is balance / credit limit, so it should be around 0-1.
-    #    A little above 1 is possible (over the limit), but values above 10 are
-    #    almost certainly data errors, so we mark them as missing.
+    # 4. credit utilization is balance / credit limit, so it should be around 0-1
+    # a little above 1 is possible (over the limit), but above 10 is almost certainly an error
     df.loc[df["credit_utilization"] > 10, "credit_utilization"] = np.nan
 
-    # 5. Add a column that says whether income was missing.
-    #    Missing income might itself be related to risk, so we keep this information.
+    # 5. add a column for missing income, because it might be related to risk
     df["income_missing"] = df["monthly_income"].isna().astype(int)
 
+    # print the rows removed and the missing values left
     print("\n--- Cleaning ---")
     print("Rows before:", start_rows, " Rows after:", len(df),
           " Removed:", start_rows - len(df))
@@ -141,13 +129,13 @@ def clean_data(df):
     return df
 
 
+# showing the bar chart of how many rows each data problem affects
 def plot_data_problems(problems, n_rows):
-    """Bar chart of how many rows each data problem affects."""
     names = list(problems.keys())
     counts = list(problems.values())
     percents = [count / n_rows * 100 for count in counts]
 
-    # Sort so the biggest problem is at the top
+    # sort so the biggest problem is at the top
     order = np.argsort(percents)
     names = [names[i] for i in order]
     counts = [counts[i] for i in order]
@@ -155,7 +143,7 @@ def plot_data_problems(problems, n_rows):
 
     fig, ax = plt.subplots(figsize=(7, 3.5))
     bars = ax.barh(names, percents, color=BAR_COLOUR, height=0.6)
-    # Label each bar with the number of rows and the percentage
+    # label each bar with the number of rows and the percentage
     for bar, count, value in zip(bars, counts, percents):
         if count == 1:
             label = "1 row"
@@ -176,14 +164,15 @@ def plot_data_problems(problems, n_rows):
     plt.close(fig)
 
 
+# showing the bar chart of delinquent and not delinquent borrowers
 def plot_class_balance(df):
-    """Bar chart of how many borrowers were and were not delinquent."""
     counts = df["delinquent"].value_counts().sort_index()
     labels = ["Not delinquent (0)", "Delinquent (1)"]
     percents = counts / counts.sum() * 100
 
     fig, ax = plt.subplots(figsize=(5, 3.5))
     bars = ax.bar(labels, counts.values, color=BAR_COLOUR, width=0.5)
+    # label each bar with the count and the percentage
     for bar, count, pct in zip(bars, counts.values, percents.values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 3000,
                 f"{count:,}\n({pct:.1f}%)", ha="center", va="bottom",
@@ -192,7 +181,7 @@ def plot_class_balance(df):
     ax.set_title("Serious delinquency within 2 years",
                  loc="left", fontsize=12, color=TEXT_COLOUR)
     ax.set_ylabel("Number of borrowers", color=GREY_TEXT)
-    # Show the y-axis numbers with commas, e.g. 140,000
+    # show the y-axis numbers with commas, e.g. 140,000
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, pos: f"{value:,.0f}"))
     style_axes(ax)
     ax.grid(axis="y", color=GRID_COLOUR)
@@ -203,8 +192,8 @@ def plot_class_balance(df):
     plt.close(fig)
 
 
+# simple, clean look for all our charts
 def style_axes(ax):
-    """Simple, clean look for all our charts."""
     ax.set_axisbelow(True)
     for side in ["top", "right", "left"]:
         ax.spines[side].set_visible(False)
@@ -212,18 +201,22 @@ def style_axes(ax):
     ax.tick_params(colors=GREY_TEXT, length=0)
 
 
+# run all the steps in order
 def main():
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
+    # load, check and clean the data
     unzip_data()
     df = load_data()
     problems = check_data(df)
     clean_df = clean_data(df)
 
+    # save the cleaned data
     clean_df.to_csv(CLEAN_CSV, index=False)
     print("\nSaved cleaned data to", CLEAN_CSV.relative_to(PROJECT_DIR))
 
+    # save the figures for the report
     plot_data_problems(problems, len(df))
     plot_class_balance(clean_df)
     print("Saved figures to", FIGURE_DIR.relative_to(PROJECT_DIR))
