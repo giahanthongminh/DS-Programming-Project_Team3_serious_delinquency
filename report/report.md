@@ -371,6 +371,15 @@ Through this project, I developed a deeper understanding of statistical analysis
 
 For future projects, I would establish a clearer analytical framework and standardized reporting guidelines earlier to reduce revisions and improve collaboration. I would also dedicate more time to model diagnostics and robustness checks to strengthen the reliability of our findings.
 
+## Nguyễn Thị Diệp Chi - V202502100
+I was responsible for data modelling (RQ3). I worked on the three models, logistic regression, random forest and gradient boosting, checked their evaluation results, got the insights as well as chose the best model. I also compiled everyone’s sections into the main report and prepared the script that exports it to PDF.
+
+The most important thing I learned is that accuracy can be misleading. Only 6.7% of borrowers were seriously delinquent, so a model that predicts "no delinquency" for everyone would still be about 93% accurate. This helped me understand why we used ROC-AUC, PR-AUC and F1, and a threshold of 0.20 instead of 0.50. I also learned that a more complex model is not always much better: gradient boosting scored only 0.013 higher in ROC-AUC than logistic regression.
+
+Compiling the report was challenging because figures, tables and links that worked in Markdown did not always work in the PDF. I learned to check the final output, not only the source file.
+
+If I continued this project, I would like to choose the threshold using real lending costs, because missing a delinquent borrower and wrongly flagging a reliable one do not have the same consequences.
+
 # 10. References
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
