@@ -359,6 +359,18 @@ pilot in order, and [this code](https://github.com/giahanthongminh/DS-Programmin
 
 # 9. Individual Reflections
 
+## Đặng Gia Hân – V202502987
+
+My primary responsibility in this project was conducting statistical analysis, creating visualizations, and writing the report sections for RQ1 and RQ2.
+
+For RQ1, I investigated the relationship between borrowers’ late payment history and serious delinquency. I conducted delinquency rate comparisons, Chi-square tests, Cramér’s V analysis, and logistic regression to examine the statistical significance, strength, and direction of these relationships. I also contributed to refining the analytical methodology and ensuring consistency between the results, visualizations, and final report.
+
+My biggest challenge was interpreting statistical results correctly. Initially, I found it difficult to distinguish statistical significance from association strength and to interpret regression coefficients. I overcame these difficulties by revisiting statistical concepts and cross-checking results across different analytical methods.
+
+Through this project, I developed a deeper understanding of statistical analysis, hypothesis testing, data visualization, and reproducible programming. I also improved my ability to communicate analytical findings and collaborate with teammates through GitHub.
+
+For future projects, I would establish a clearer analytical framework and standardized reporting guidelines earlier to reduce revisions and improve collaboration. I would also dedicate more time to model diagnostics and robustness checks to strengthen the reliability of our findings.
+
 # 10. References
 
 Kaggle. (2011). *Give Me Some Credit* [Data set]. https://www.kaggle.com/competitions/GiveMeSomeCredit/data
