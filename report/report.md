@@ -128,8 +128,12 @@ A single long delay may signal as much risk as several shorter delays. To help l
 **Regression.** We modelled the binary outcome using logistic regression with all three original counts. Each odds ratio (OR) compares borrowers one delay apart in one delay-duration category, holding the other two counts fixed.
 
 ## 3.3 Analysis
-![**Figure 3**: Two-year delinquency rates by delay frequency on a common scale.](figures/rq1_rate_by_late_payments.png){width=100%}
-<div style="float: right; width: 55%; margin-left: 16px; margin-bottom: 10px; font-size: 0.85em; line-height: 1.3;">
+<div style="width: 100%; text-align: center; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid;">
+  <img src="figures/rq1_rate_by_late_payments.png" alt="Two-year delinquency rates by delay frequency" style="width: 100%; height: auto;" />
+  <div style="font-size: 0.85em; margin-top: 4px;">
+    <strong>Figure 3:</strong> Two-year delinquency rates by delay frequency on a common scale.
+  </div>
+</div>
 
 <div style="break-inside: avoid; page-break-inside: avoid;">
 <p style="margin-top: 0; margin-bottom: 3px;"><strong>Table 3.</strong> Overall Tests and Adjusted Odds Ratios</p>
